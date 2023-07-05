@@ -543,3 +543,4 @@ https://stackoverflow.com/questions/45811971/warning-ignoring-broken-ref-refs-re
 ```
 $ git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
 ```
+Editing the HEAD was successful.
