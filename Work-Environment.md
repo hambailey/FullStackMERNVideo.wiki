@@ -98,7 +98,7 @@ $ $SSH_AGENT_PID
 ```
 I feel like I made a mistake with my key. After further research, I changed the key names to their default 'id_rsa' and 'id_rsa.pub' and moved them into ~/.ssh/ . Now to add the '.ssh' directory to '.gitignore'.  But, I don't need to do that since the ssh keys are in a parent directory outside of the project directory|.git working directory.
 
-<code>$ $SSH_AGENT_PID </code> Returns nothing, which means there is no agent running currently. <code>$ eval "$(ssh-agent -s)</code> will create one.
+<code>$ $SSH_AGENT_PID </code> Returns nothing, which means there is no agent running currently. <br><code>$ eval "$(ssh-agent -s)</code> will create one.
 
 ```
 $ eval "$(ssh-agent -s)
@@ -110,7 +110,8 @@ Added pub key to github account.
 $ git push origin main
 error: src refspec main does not match any
 error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'
-https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories says the 'git remote add origin <path>' should have a ssh path that begins with 'git@github...' instead of 'ssh://git@github...'. So let's try that.
+```
+https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories says the <code>git remote add origin <path></code> should have a ssh path that begins with <code>git@github...'</code> instead of <code>'ssh://git@github...'</code>. So let's try that.
 
 $ git remote set-url origin [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git
 $ git remote -v
