@@ -1,19 +1,17 @@
 Current Setup
 Edit code in Notepad++. Use the extension in Notepadd++ (NppFTP) to automatically update code located on the server when ever I save the file in the editor.
 
-SSH into the server to view file structure and run commands from my windows laptop. ($ssh root@<IP>)
+Visual Studio Code to edit code locally on the PC.
+
+Git to push and pull changes to each machine.
+
+SSH into the server to view file structure and run commands from my windows computers. ($ ssh root@\<IP\>)
 
 [Github wiki markdown-guide](https://github.com/mattcone/markdown-guide/blob/master/_basic-syntax/line-breaks.md)
 
-Chrome tabs for all my research.
-
-React Setup
 
 
-
-
-Update
-TODO
+**React Setup**:
 
 Let's initiate the project to my personal github repo for easier sharing.
 
