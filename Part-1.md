@@ -315,8 +315,8 @@ app.post('/api/login', async (req,res) => {
 			password: req.body.password,
 		})
 ```
-It is bad practice to store passwords in plain text. It will shock you how we fix this. We can say if we have a user, it will not fail so there is nothing to catch. Unless the mongodb connection <self fills?>. So, if user, return json is operating correctly and``` user exists. Else return error and false.
-
+It is bad practice to store passwords in plain text. It will shock you how we fix this. We can say if we have a user, it will not fail so there is nothing to catch. Unless the mongodb connection <self fills?>. So, if user, return json is operating correctly and user exists. Else return error and false.
+```
 app.post('/api/login', async (req,res) => {
 	const user = await User.findOne({
 		email: req.body.email,
