@@ -168,12 +168,13 @@ $ git push origin part1
 Enumerating objects: 58, done.
 ...
  ! [remote rejected] part1 -> part1 (push declined due to email privacy restrictions)
+```
 I'm still pushing my personal email?
 
 https://stackoverflow.com/questions/43863522/error-your-push-would-publish-a-private-email-address
 
 Reset the author information on your last commit:
-
+```
 git commit --amend --reset-author --no-edit
 Let's check my previous commit to see if it is true.
 
@@ -189,8 +190,9 @@ Author: Mehul Mohan <[mehulmpt@gmail.com](mailto:mehulmpt@gmail.com)>
 Date:   Fri Sep 10 22:25:15 2021 +0530
 
     Part 1
+```
 It sure is. So let's fix that.
-
+```
 $ git commit --amend --reset-author --no-edit
 [part1 cf5f254] Initial Commit
  25 files changed, 31197 insertions(+), 13158 deletions(-)
@@ -213,8 +215,9 @@ $ git commit --amend --reset-author --no-edit
  create mode 100644 server/static/static/js/main.8ba555e8.js.LICENSE.txt
  create mode 100644 server/static/static/js/main.8ba555e8.js.map
  rewrite server/yarn.lock (66%)
+```
 Let's verify the change.
-
+```
 $ git log
 commit cf5f254875e1a49a239561ad1c8058ca93ef82b9 (HEAD -> part1)
 Author: hambailey <[1325044+hambailey@users.noreply.github.com](mailto:1325044%2Bhambailey@users.noreply.github.com)>
@@ -227,8 +230,9 @@ Author: Mehul Mohan <[mehulmpt@gmail.com](mailto:mehulmpt@gmail.com)>
 Date:   Fri Sep 10 22:25:15 2021 +0530
 
     Part 1
+```
 It removed my personal email. Let's try to push it now.
-
+```
 $ git push origin part1
 Warning: Permanently added the ECDSA host key for IP address '140.82.113.4' to the list of known hosts.
 Enumerating objects: 58, done.
@@ -243,11 +247,12 @@ remote:      https://github.com/hambailey/FullStackMERNVideo/pull/new/part1
 remote:
 To github.com:hambailey/FullStackMERNVideo.git
  * [new branch]      part1 -> part1
+```
 Let's verify the push by viewing my repo on github.
 
 When I view the repo, I see "part1 had recent pushes 2 minutes ago" next to a 'Compare and pull request' button.
 
-**I see it says I have 2 branches: 'main' and 'part1'. I also see it tells me my 'main' branch is not protected. I should look into this. The second branch is what I want it to have so I can practice updating from branches instead of pushing directly to main. (right?)
+**I see it says I have 2 branches: 'main' and 'part1'. I also see it tells me my 'main' branch is not protected. I should look into this. The second branch is what I want it to have so I can practice updating from branches instead of pushing directly to main.
 
 Let's try protecting the 'main' branch by clicking on the 'Protect this branch' button inside the 'main' branch listing.
 
@@ -261,7 +266,7 @@ main and part1 are entirely different commit histories.
 Let's try to rectify this into one history and find the proper way to do it.
 
 Verifying the state of all branches on the server:
-
+```
 $ git status
 On branch part1
 Your branch is up to date with 'origin/part1'.
@@ -275,7 +280,7 @@ $ git branch -a
   remotes/origin/HEAD -> origin/part1
   remotes/origin/part1
 It looks like I will have to merge the branches in the local CLI on the server. I am essentially appending the cloned repo commit history to my repo commit history.
-
+```
 https://stackoverflow.com/questions/3623755/why-does-my-git-branch-have-no-master
 
 Most Git repositories use master as the main (and default) branch - if you initialize a new Git repo via git init, it will have master checked out by default.
