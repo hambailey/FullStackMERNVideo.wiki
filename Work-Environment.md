@@ -140,10 +140,10 @@ $ git branch -l
 $ git branch --show-current
 part1
 $ git push origin part1
-The authenticity of host 'github.com (140.82.114.3)' can't be established.
+The authenticity of host 'github.com (\<personal IP\>)' can't be established.
 ECDSA key fingerprint is SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-Warning: Permanently added 'github.com,140.82.114.3' (ECDSA) to the list of known hosts.
+Warning: Permanently added 'github.com,<personal IP\>' (ECDSA) to the list of known hosts.
 Enumerating objects: 58, done.
 Counting objects: 100% (58/58), done.
 Compressing objects: 100% (55/55), done.
@@ -235,7 +235,7 @@ Date:   Fri Sep 10 22:25:15 2021 +0530
 It removed my personal email. Let's try to push it now.
 ```
 $ git push origin part1
-Warning: Permanently added the ECDSA host key for IP address '140.82.113.4' to the list of known hosts.
+Warning: Permanently added the ECDSA host key for IP address '\<personal IP\>' to the list of known hosts.
 Enumerating objects: 58, done.
 Counting objects: 100% (58/58), done.
 Compressing objects: 100% (55/55), done.
@@ -293,7 +293,7 @@ I need to download the 'main' branch from my personal repo before I can merge th
 
 ```
 $ git fetch
-Warning: Permanently added the ECDSA host key for IP address '140.82.112.3' to the list of known hosts.
+Warning: Permanently added the ECDSA host key for IP address '\<personal IP\>' to the list of known hosts.
 remote: Enumerating objects: 3, done.
 remote: Counting objects: 100% (3/3), done.
 remote: Compressing objects: 100% (2/2), done.
@@ -527,7 +527,7 @@ Deleted branch part1 (was cf5f254).
 This deleted the local branch called 'part1'. Now to delete the remote branch from my personal repo.
 ```
 $ git push origin -d part1
-Warning: Permanently added the ECDSA host key for IP address '140.82.114.4' to the list of known hosts.
+Warning: Permanently added the ECDSA host key for IP address '\<personal IP\>' to the list of known hosts.
 To github.com:hambailey/FullStackMERNVideo.git
  - [deleted]         part1
 $ git branch -a
