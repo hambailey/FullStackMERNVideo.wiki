@@ -10,4 +10,4 @@ This wiki is used as a journal for the discovery process and will then be turned
 
 [Part 3 - How GitHub Actions Work? CI/CD Pipelines Explained!](https://www.youtube.com/watch?v=aFEG_nF9n94)
 
-My setup is described in the [Work Environment](https://github.com/hambailey/FullStackMERNVideo/wiki/Work-Environment) page.
+My setup is described in the [Work Environment](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-3) page.
