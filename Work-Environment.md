@@ -21,47 +21,43 @@ Thus far, the Ubuntu 20.04 server has git 2.25.1 installed on it already.
 
 When I login to the server, the home directory(~) for this project is '/root/' .
 
-`$ cd full-mern-stack-video
-`<br>
-`$ git init
-`<br>
-`$ git add .
-`<br>
-`$ git commit -m "Initial commit" -a
-`<br>
-`$ git remote add origin ssh://git@github.com:hambailey/FullStackMERNVideo.git
-`<br>
-`fatal: remote origin already exists.
-`<br>
-`$ git remote -v
-`<br>
-`origin https://github.com/codedanm/full-mern-stack-video (fetch)
-`<br>
-`origin https://github.com/codedanm/full-mern-stack-video (push)`
+<code>$ cd full-mern-stack-video
+$ git init
+$ git add .
+$ git commit -m "Initial commit" -a
+$ git remote add origin ssh://git@github.com:hambailey/FullStackMERNVideo.git
+     fatal: remote origin already exists.</code>
+<code>$ git remote -v
+origin https://github.com/codedanm/full-mern-stack-video (fetch)
+origin https://github.com/codedanm/full-mern-stack-video (push)
+</code>
 
 So i looked up how to change the remote: https://www.digitalocean.com/community/tutorials/how-to-use-git-effectively says to use the following address(<path>) prefix of 'ssh://git@github...' using command 'git remote add origin <path>'. But I already have an origin from the previous project. So, I have to change it with the 'set-url' flag.
 
-`$ git remote set-url origin ssh://git@github.com:hambailey/FullStackMERNVideo.git`<br>
-`$ git remote -v`<br>
-`origin  ssh://git@github.com:hambailey/FullStackMERNVideo.git (fetch)`<br>
-`origin  ssh://git@github.com:hambailey/FullStackMERNVideo.git (push)`<br>
-`$ git push origin main`<br>
-`error: src refspec main does not match any`<br>
-`error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'
+<code>
+$ git remote set-url origin ssh://git@github.com:hambailey/FullStackMERNVideo.git
+$ git remote -v
+origin  ssh://git@github.com:hambailey/FullStackMERNVideo.git (fetch)
+origin  ssh://git@github.com:hambailey/FullStackMERNVideo.git (push)
+$ git push origin main
+error: src refspec main does not match any
+error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'
+</code>
 
 "Recently Github/Git does not have a default "master" branch. "master" has been changed to "main" branch. So this may be a possible reason for this error."?`
 
 Maybe the 'main' branch is called 'master'.
 
-`$ git push origin master`<br>
-`error: src refspec master does not match any`<br>
-`error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'`
+<code>$ git push origin master
+error: src refspec master does not match any
+error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'</code>
+
 So, not the answer...
 
-`$ git commit -m "second commit, no changes"`<br>
-`On branch part1`<br>
-`Your branch is ahead of 'origin/part1' by 1 commit.`<br>
-`  (use "git push" to publish your local commits)`<br>
+<code>$ git commit -m "second commit, no changes"
+On branch part1
+Your branch is ahead of 'origin/part1' by 1 commit.
+  (use "git push" to publish your local commits)
 
 nothing to commit, working tree clean
 $ git push
@@ -94,13 +90,15 @@ Enter passphrase (empty for no passphrase):
 Enter same passphrase again:
 Your identification has been saved in id_ssh_MERNStackVideo
 Your public key has been saved in id_ssh_MERNStackVideo.pub
-$ touch .gitignore
-I feel like I made a mistake with my key. After further research, I changed the key names to their default 'id_rsa' and 'id_rsa.pub' and moved them into ~/.ssh/ . Now to add the '.ssh' directory to '.gitignore'.  It seems I don't need to do that since the ssh keys are in a parent directory outside of the project directory|.git working directory.
+$ touch .gitignore </code>
 
-$ $SSH_AGENT_PID
+I feel like I made a mistake with my key. After further research, I changed the key names to their default 'id_rsa' and 'id_rsa.pub' and moved them into ~/.ssh/ . Now to add the '.ssh' directory to '.gitignore'.  But, I don't need to do that since the ssh keys are in a parent directory outside of the project directory|.git working directory.
+
+<code>$ $SSH_AGENT_PID </code>
+
 Returns nothing, which means there is no agent running currently.
 
-$ eval "$(ssh-agent -s)
+<code>$ eval "$(ssh-agent -s)
 Agent pid 847140
 $ ssh-add ~/.ssh/id_rsa
 Identity added: /root/.ssh/id_rsa ([hambailey@gmail.com](mailto:hambailey@gmail.com))
@@ -117,7 +115,8 @@ origin  [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git
 origin  [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git (push)
 $ git push origin main
 error: src refspec main does not match any
-error: failed to push some refs to '[git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git'
+error: failed to push some refs to '[git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git'</code>
+
 Maybe I'm not asking the right question. Maybe I need to google a more specific situation: how to push a cloned repository to my own repository. In other words, I did not clone my repository. I cloned someone elses and need to change all the settings to push to my repository.
 
 Let's check the branch names.
