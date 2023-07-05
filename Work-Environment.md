@@ -279,8 +279,9 @@ $ git branch -a
 * part1
   remotes/origin/HEAD -> origin/part1
   remotes/origin/part1
-It looks like I will have to merge the branches in the local CLI on the server. I am essentially appending the cloned repo commit history to my repo commit history.
 ```
+It looks like I will have to merge the branches in the local CLI on the server. I am essentially appending the cloned repo commit history to my repo commit history.
+
 https://stackoverflow.com/questions/3623755/why-does-my-git-branch-have-no-master
 
 Most Git repositories use master as the main (and default) branch - if you initialize a new Git repo via git init, it will have master checked out by default.
@@ -291,6 +292,7 @@ Github now creates a default branch called 'main' instead of 'master'.
 
 I need to download the 'main' branch from my personal repo before I can merge the two branches. I have already changed the remote address to my personal repo and made a pull request of the cloned repo branch to my personal repo. But, I may have to delete that pull request. I can't merge 2 branches on the local CLI unless they are both available locally. So, let's 'fetch' that 'main' branch now.
 
+```
 $ git fetch
 Warning: Permanently added the ECDSA host key for IP address '140.82.112.3' to the list of known hosts.
 remote: Enumerating objects: 3, done.
