@@ -32,7 +32,7 @@ origin https://github.com/codedanm/full-mern-stack-video (fetch)
 origin https://github.com/codedanm/full-mern-stack-video (push)
 ```
 
-So i looked up how to change the remote: https://www.digitalocean.com/community/tutorials/how-to-use-git-effectively says to use the following address(<path>) prefix of 'ssh://git@github...' using command 'git remote add origin <path>'. But I already have an origin from the previous project. So, I have to change it with the 'set-url' flag.
+So i looked up how to change the remote: https://www.digitalocean.com/community/tutorials/how-to-use-git-effectively says to use the following address(\<path\>) prefix of 'ssh://git@github...' using command <code>git remote add origin \<path\></code>. But I already have an origin from the previous project. So, I have to change it with the 'set-url' flag.
 
 ```
 $ git remote set-url origin ssh://git@github.com:hambailey/FullStackMERNVideo.git
@@ -111,7 +111,7 @@ $ git push origin main
 error: src refspec main does not match any
 error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERNVideo.git'
 ```
-https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories says the <code>git remote add origin <path></code> should have a ssh path that begins with <code>git@github...'</code> instead of <code>'ssh://git@github...'</code>. So let's try that.
+https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories says the <code>git remote add origin \<path\></code> should have a ssh path that begins with <code>git@github...'</code> instead of <code>'ssh://git@github...'</code>. So let's try that.
 
 ```
 $ git remote set-url origin [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git
@@ -127,7 +127,7 @@ Maybe I'm not asking the right question. Maybe I need to google a more specific 
 
 Let's check the branch names.
 
-https://www.freecodecamp.org/news/error-src-refspec-master-does-not-match-any-how-to-fix-in-git/ 
+According to https://www.freecodecamp.org/news/error-src-refspec-master-does-not-match-any-how-to-fix-in-git/ , I should be able to fix <code>error: src refspec main does not match any</code> with <code>git checkout -b master</code> then <code>git push origin master</code>.
 
 ```
 $ git branch -b
