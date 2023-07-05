@@ -8,4 +8,4 @@ Part 1 is the first video in the series.
 
 Part 2 is the second video in the series.
 
-The work environment.
+My setup is described in the work environment page.
