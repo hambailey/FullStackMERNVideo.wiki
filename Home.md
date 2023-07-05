@@ -8,4 +8,4 @@ Part 1 is the first video in the series.
 
 Part 2 is the second video in the series.
 
-My setup is described in the work environment page.
+My setup is described in the [Work Environment Page](https://github.com/hambailey/FullStackMERNVideo/wiki/Work-Environment)
