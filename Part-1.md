@@ -322,7 +322,6 @@ app.post('/api/login', async (req,res) => {
 		email: req.body.email,
 		password: req.body.password,
 	})
-	
 	if(user){
 		res.json({ status: 'ok', user: true })
 	} else {
