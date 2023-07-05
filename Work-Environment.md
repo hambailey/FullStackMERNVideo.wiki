@@ -85,7 +85,7 @@ fatal: Could not read from remote repository.
 
 Please make sure you have the correct access rights
 and the repository exists.
-$ ssh-keygen -t rsa -b 4096 -C "[hambailey@gmail.com](mailto:hambailey@gmail.com)"
+$ ssh-keygen -t rsa -b 4096 -C "[<private email>](mailto<private email>)"
 Generating public/private rsa key pair.
 Enter file in which to save the key (/root/.ssh/id_rsa):
 $ id_ssh_MERNStackVideo
@@ -104,7 +104,7 @@ I feel like I made a mistake with my key. After further research, I changed the 
 $ eval "$(ssh-agent -s)
 Agent pid 847140
 $ ssh-add ~/.ssh/id_rsa
-Identity added: /root/.ssh/id_rsa ([hambailey@gmail.com](mailto:hambailey@gmail.com))
+Identity added: /root/.ssh/id_rsa ([<private email>](<private email>))
 Added pub key to github account.
 
 $ git push origin main
