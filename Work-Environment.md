@@ -113,6 +113,7 @@ error: failed to push some refs to 'ssh://git@github.com:hambailey/FullStackMERN
 ```
 https://docs.github.com/en/get-started/getting-started-with-git/managing-remote-repositories says the <code>git remote add origin <path></code> should have a ssh path that begins with <code>git@github...'</code> instead of <code>'ssh://git@github...'</code>. So let's try that.
 
+```
 $ git remote set-url origin [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git
 $ git remote -v
 origin  [git@github.com](mailto:git@github.com):hambailey/FullStackMERNVideo.git (fetch)
