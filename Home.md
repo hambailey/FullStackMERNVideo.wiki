@@ -4,8 +4,10 @@ This project is for learning how to setup a personal MERN server remotely.
 
 This wiki is used as a journal for the discovery process and will then be turned into a guide for others.
 
-[Part 1](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-1) is the first video in the series.
+[Part 1 - MERN Stack Full Tutorial | User authentication, JWT, Node.js, MongoDB, React and more](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-1) is the first video in the series.
 
-[Part 2](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-2) is the second video in the series.
+[Build and Deploy a MERN Stack Application | Complete MERN Stack Tutorial](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-2) is the second video in the series.
+
+[Part 3 - How GitHub Actions Work? CI/CD Pipelines Explained!](https://www.youtube.com/watch?v=aFEG_nF9n94)
 
 My setup is described in the [Work Environment](https://github.com/hambailey/FullStackMERNVideo/wiki/Work-Environment) page.
