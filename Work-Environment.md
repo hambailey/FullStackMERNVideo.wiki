@@ -171,13 +171,16 @@ Enumerating objects: 58, done.
 ```
 I'm still pushing my personal email?
 
-https://stackoverflow.com/questions/43863522/error-your-push-would-publish-a-private-email-address
+https://stackoverflow.com/questions/43863522/error-your-push-would-publish-a-private-email-address says
+<code>5. Reset the author information on your last commit:
+$git commit --amend --reset-author --no-edit</code>
 
 Reset the author information on your last commit:
 ```
 git commit --amend --reset-author --no-edit
+```
 Let's check my previous commit to see if it is true.
-
+```
 $ git log
 commit a08d7cd9dd70ae8006a9733912e30260bdb6b6ff (HEAD -> part1)
 Author: hambailey <personal email address>
@@ -259,10 +262,10 @@ Let's try protecting the 'main' branch by clicking on the 'Protect this branch' 
 I add 2 rules to 'main' branch: users cannot force push to branch. 
 
 Let's try the 'Compare and pull request' (button). The code from the request is shown with color coded edits. It says above all the code: 
-
+```
 There isn’t anything to compare.
 main and part1 are entirely different commit histories.
-
+```
 Let's try to rectify this into one history and find the proper way to do it.
 
 Verifying the state of all branches on the server:
@@ -282,9 +285,7 @@ $ git branch -a
 ```
 It looks like I will have to merge the branches in the local CLI on the server. I am essentially appending the cloned repo commit history to my repo commit history.
 
-https://stackoverflow.com/questions/3623755/why-does-my-git-branch-have-no-master
-
-Most Git repositories use master as the main (and default) branch - if you initialize a new Git repo via git init, it will have master checked out by default.
+https://stackoverflow.com/questions/3623755/why-does-my-git-branch-have-no-master shows me that most Git repositories use master as the main (and default) branch (before git changed it to 'main' as the default) - if you initialize a new Git repo via git init, it will have master checked out by default.
 
 However, if you clone a repository, the default branch you have is whatever the remote's HEAD points to (HEAD is actually a symbolic ref that points to a branch name). So if the repository you cloned had a HEAD pointed to, say, foo, then your clone will just have a foo branch.
 
@@ -312,28 +313,31 @@ $ git branch -a
   remotes/origin/HEAD -> origin/part1
   remotes/origin/main
   remotes/origin/part1
+```
 Now that both branches are available locally. I can merge the two separate commit history branches. I want to make sure I merge the cloned repo's history into MY repo's branch. To do so, I need to have my repo's branch ('main') as the working commit history branch using the 'git checkout <branch name>'.
-
+```
 $ git checkout main
 Branch 'main' set up to track remote branch 'main' from 'origin'.
 Switched to a new branch 'main'
 https://jeffkreeftmeijer.com/git-combine/#:~:text=That%20means%20you%20can%20also,unrelated%2Dhistories%20command%20line%20option.
-
+```
 There is a flag I can use for the merge command to merge commits from a completely different commit history.
 
 To combine the two repositories, first add the second repository as a remote to the first. Then, run git fetch to fetch its branch information:
-
+```
 git remote add two ../two
 git fetch two
+```
 Then merge, with the remote set up, merge the second repository’s history into the first by using the --allow-unrelated-histories flag:
-
+```
 git merge two/main --allow-unrelated-histories
 Merge made by the 'recursive' strategy.
  two.txt | 0
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 two.txt
+```
 Unlike [extracting part of a repository](https://jeffkreeftmeijer.com/git-extract/)—which rewrites history by definition—combining repositories is done by merging their two histories. This means the commits from the second repository are appended to the ones from the first, retaining history:
-
+```
 git log
 commit 0bd5727a597077b5a5db9590b3f6aaf70eb10b60
 Merge: 733ed00 43d2970
@@ -353,10 +357,11 @@ Author: Alice <[alice@example.com](mailto:alice@example.com)>
 Date:   Sun Aug 8 20:12:38 2021 +0200
 
     Add one.txt
-It looks like for my case, I need to 'git merge part1 -allow-unrelated-histories'. How can I reverse this in case I did it in the wrong order? unmerge?
+```
+It looks like for my case, I need to <code>git merge part1 -allow-unrelated-histories</code>. How can I reverse this in case I did it in the wrong order? unmerge?
 
 https://www.freecodecamp.org/news/git-undo-merge-how-to-revert-the-last-merge-commit-in-git/
-
+```
 Firstly, you need to check for the commit hash (or id) so you can use it to go back to the previous commit.
 
 To check for the hash, run git log or git reflog. git reflog is a better option because things are more readable with it.
@@ -366,21 +371,25 @@ Note that when you use the --hard flag to undo a merge, any uncommitted change w
 To undo a merge with the --merge flag, run git reflog to see the hashes of commits, then run git reset --merge previous-commit.
 You can also use the HEAD keyword with the --merge flag by running git reset --merge HEAD~1.
 TLDR: the --hard flag removes uncommitted changes, while the --merge flag keeps uncommitted changes.
-
+```
+```
 $ git reflog
 4bfcd23 (HEAD -> main, origin/main) HEAD@{0}: checkout: moving from part1 to main
 cf5f254 (origin/part1, origin/HEAD, part1) HEAD@{1}: commit (amend): Initial Commit
 a08d7cd HEAD@{2}: commit: Initial Commit
 0845b19 HEAD@{3}: clone: from https://github.com/codedamn/full-mern-stack-video
+```
 Now let's try the merge.
-
+```
 $ git merge part1
 fatal: refusing to merge unrelated histories
+```
 Excellent, it refused without the flag and verified they have two different histories.
-
+```
 $ git merge part1 --allow-unrelated-histories
+```
 The merge opens 'nano' to edit a file, but it is to type in a message for this 'commit'. It says at the top, "Merge branch 'part1' into main." This seems to be the commit's message. I exited and it saved the file:
-
+```
 Merge made by the 'recursive' strategy.
  .gitignore                                           |    17 +
  client/package-lock.json                             | 19813 ++++++++++++++++++++++++++++++++++
@@ -451,10 +460,11 @@ Merge made by the 'recursive' strategy.
  create mode 100644 server/static/static/js/main.8ba555e8.js.LICENSE.txt
  create mode 100644 server/static/static/js/main.8ba555e8.js.map
  create mode 100644 server/yarn.lock
+```
 Now that I created a new commit. Let's verify the logs.
 
 The pull request button on github disappeared and there does not appear to be any requests pending. When I try to pull request between main and part1, it still says they have separate histories.
-
+```
 $ git log
 commit de46e74ce6683aedc751e42966505605115b8f7c (HEAD -> main)
 Merge: 4bfcd23 cf5f254
@@ -492,8 +502,9 @@ Your branch is ahead of 'origin/main' by 3 commits.
   (use "git push" to publish your local commits)
 
 nothing to commit, working tree clean
+```
 Let's try pushing.
-
+```
 $ git push origin main
 Enumerating objects: 4, done.
 Counting objects: 100% (4/4), done.
@@ -507,14 +518,16 @@ On branch main
 Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
+```
 Looks like a success! And it looks like I do not have to manage a pull request. Does it offer a pull request only if I am asking to push a merge to the main? Wait, no? I just did that. What triggers a pull request button on github? 
 
 Let's delete the branches that are no longer necessary.
-
+```
 $ git branch --delete part1
 Deleted branch part1 (was cf5f254).
+```
 This deleted the local branch called 'part1'. Now to delete the remote branch from my personal repo.
-
+```
 $ git push origin -d part1
 Warning: Permanently added the ECDSA host key for IP address '140.82.114.4' to the list of known hosts.
 To github.com:hambailey/FullStackMERNVideo.git
@@ -523,8 +536,10 @@ $ git branch -a
 warning: ignoring broken ref refs/remotes/origin/HEAD
 * main
   remotes/origin/main
+```
 Verified: github now shows only 1 branch called 'main'. Lets fix this last warning "warning: ignoring broken ref refs/remotes/origin/HEAD".
 
 https://stackoverflow.com/questions/45811971/warning-ignoring-broken-ref-refs-remotes-origin-head
-
+```
 $ git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+```
