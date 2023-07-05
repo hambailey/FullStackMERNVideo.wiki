@@ -4,17 +4,16 @@ I've been studying Java and decided to learn to create a web hosted remote websi
 
 The first video listed sounds like the best fit. It is under 30 minutes with the right title.
 
-Build and Deploy a MERN Stack Application | Complete MERN Stack Tutorial
+[Build and Deploy a MERN Stack Application | Complete MERN Stack Tutorial](https://www.youtube.com/watch?v=2kvA6Ba3fWo)
 
-https://www.youtube.com/watch?v=2kvA6Ba3fWo
+This video is part 2 of 3.
+Part 1 seems to be creating the node.js and react files from scratch.
 
-It is a part 2 of 3. Part 1 seems to be creating the node.js and react files from scratch.
-
-[https://www.youtube.com/watch?v=Ejg7es3ba2k&t=0s](https://www.youtube.com/watch?v=Ejg7es3ba2k&amp;t=0s)
+[MERN Stack Full Tutorial | User authentication, JWT, Node.js, MongoDB, React and more](https://www.youtube.com/watch?v=Ejg7es3ba2k)
 
 Part 3 covers CI/CD for managing and easing updates and editing while in the production environment/have a deployed environment.
 
-https://www.youtube.com/watch?v=aFEG_nF9n94
+[How GitHub Actions Work? CI/CD Pipelines Explained!](https://www.youtube.com/watch?v=aFEG_nF9n94)
 
 
 
