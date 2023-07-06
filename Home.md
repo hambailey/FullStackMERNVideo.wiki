@@ -8,6 +8,6 @@ This wiki is used as a journal for the discovery process and will then be turned
 
 [Part 2 - Build and Deploy a MERN Stack Application | Complete MERN Stack Tutorial](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-2) is the second video in the series.
 
-[Part 3 - How GitHub Actions Work? CI/CD Pipelines Explained!](https://www.youtube.com/watch?v=aFEG_nF9n94)
+[Part 3 - How GitHub Actions Work? CI/CD Pipelines Explained!](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-3)
 
 My setup is described in the [Work Environment](https://github.com/hambailey/FullStackMERNVideo/wiki/Part-3) page.
