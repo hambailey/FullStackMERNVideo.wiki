@@ -1,37 +1,48 @@
-Part 1 (Second Video Watched)
-Part 1 
+# Part 1 (Second Video Watched)
+## Part 1
 [MERN Stack Full Tutorial | User authentication, JWT, Node.js, MongoDB, React and more](https://www.youtube.com/watch?v=Ejg7es3ba2k) (Youtube)
 
-I worked my way through Part 2 of the tutorials and seem to be missing some work in initializing React, such as the login text fields displayed on the website in the video, but not on my website. I will now work my way through the Part 1 of  the series.
+I worked my way through Part 2 of the tutorials and seem to be missing some work in initializing React, such as the login text fields displayed on the website in the video. They are not on my website. I will now work my way through the Part 1 of the series.
 
 
 
-He says that we will be taking a look at every part of the application. He creates a file called index.js. We will start by setting up a simple React app since React can run stand alone. He executes in the root folder of the project 'npx create-react-app client'. I am not doing this since I cloned his git repository that contained all of these creations and alterations at the beginning of Part 2. I'm not sure why some files were different causing my login text fields to not be created on my website, but they were created on his, but that is why I am working through Part 1.
+He says that we will be taking a look at every part of the application. He creates a file called index.js. We will start by setting up a simple React app since React can run stand alone. He executes in the root folder of the project (full-mern-stack-video)
+```
+<code>npx create-react-app client</code>
+```
+(I am not doing this since I did this at the beginning of watching the other video.) This initializes the react server locally under '~/full-mern-stack-video/client' since I ran the command form the 'full-mern-stack-video' directory. I'm not sure why some files were different causing my login text fields to not be created on my website, but they are already created on his video. That is why I am working through Part 1.
 
 index.js:
 
 // MERN = Mongo + Express + React + NodeJS (You have to be using NodeJS if you are using Express, so redundant.)
 // Development = NodeJS server + React server
 // Production = NodeJS server + static react files
-He navigates to the client folder and executes 'yarn start', which I've done previously. This creates files in the directory. This start a yarn project on port 3000 by default. When you are deploying this on production (on a real website), you will not have a react server running, because React is only html, css, and javascript. At the end of the day, React is just javascript. The reason you need a server is React needs a transpilation step. JSX visual aid, modern javascript syntax, needs a transpilation step. Sobeebell(?), webpack, all this stuff, is sitting in the server doing that as you type, the hot reloading stuff and without actually defishing(?) anything. All of that stuff happens. But the moment that happens, you see that on the screen, it refreshes in all the things. You don't necessarily need that on a production server. 
+
+He navigates to the client folder and executes <code>yarn start</code>, which I've done previously. This creates files in the directory. This starts a yarn project on port 3000 by default. When you are deploying this on production (on a real website/server), you will not have a react server running, because React is only html, css, and javascript. At the end of the day, React is just javascript. The reason you need a server is React needs a transpilation step. JSX visual aid, modern javascript syntax, needs a transpilation step. Sobeebell(?), webpack, all this stuff, is sitting in the server doing that as you type, the hot reloading stuff and without actually defishing(?) anything. All of that stuff happens. But the moment that happens, you see that on the screen, it refreshes in all the things. You don't necessarily need that on a production server. 
 
 We have our React app up and ready on the server. We also want to have our server in place for the next step. We have covered React in MERN, now we need to: (I have not done this command in this project so I will navigate to the 'server' folder on the server and execute this command).
 ```
 $ yarn init
 ```
-"If you are using npm, you can just use 'npm init'." He just keeps the default options. "You can also specify -y flag for 'yarn init'. You can see we have a package.json file here." Here he links a video on 'How to install npm and node on windows/mac/linux.'! Could have used that earlier. Maybe I would have worked on the Part 1 video first if it were a little more obvious that the Part 2 video actually was part 2 in a series. "Once you have done that, you will see it is very easy to setup a project."
+"If you are using npm, you can just use <code>npm init</code>." He just keeps the default options. "You can also specify -y flag for <code>yarn init</code>. You can see we have a package.json file here." Here he links a video on 'How to install npm and node on windows/mac/linux.'!
+
+I could have used that earlier. Maybe I would have worked on the Part 1 video first if it were a little more obvious that the Part 2 video actually was part 2 in a series. "Once you have done that, you will see it is very easy to setup a project."
 
 "Next you will install Express. Express is a NodeJS framework which allows your application to have easier looking syntax. You can technically do all the things that are in Express, in NodeJS, but Express just makes it easy on the eyes."
 ```
 $ yarn add express
 ```
-Currently, 'cat package.json lists dependencies -> express' is currently v4.18.2. Do I need to run this command? I'll do it anyway. Result: 'saved 1 new dependency' and the version is the same. "This will install the ExpressJS package inside the 'server' folder." Upon executing this command, you will see this listed in the 'package.json' dependencies. If we edit the HTML in 'App.js', it will now refresh the React server automatically to update the changes. Similarly, if we add nodemon, the server will automatically update settings so we don't have to manually manage the server for updates. Here we add:
+Currently, <code>cat package.json lists dependencies -> express</code> is currently v4.18.2. Do I need to run this command? I'll do it anyway. 
+```
+$ cat package.json
+saved 1 new dependency
+v4.18.2
+```
+And the version is the same. "This will install the ExpressJS package inside the 'server' folder." Upon executing this command, you will see this listed in the 'package.json' dependencies. If we edit the HTML in 'App.js', it will now refresh the React server automatically to update the changes. Similarly, if we add nodemon, the server will automatically update settings so we don't have to manually manage the server for updates. Here we add:
 ```
 $ yarn add nodemon
 ```
-"Here we can see the React server running which will reflect the '~/full-mern-stack-video/client/src/App.js' contents on the webpage" (My server does not display since I did the second video first. I will push through and replicate the steps in this video to achieve the second video results). 
-
-Day 2
+"Here we can see the React server running which will reflect the '~/full-mern-stack-video/client/src/App.js' contents on the webpage" (My server does not display since I did the second video first. I will push through and replicate the steps in this video to achieve the 'App.js' displaying on the webpage). 
 
 His 'App.js' is way different from mine already.  What did I miss? Currently, his 'App.js' is:
 ```
@@ -61,14 +72,14 @@ function App(){
 
 export default App;
 ```
-At this point, he adds a script to 'package.json':
+At this point, he adds a script to 'package.json': "dev": "nodemon index.js"
 ```
 "license": "MIT",
 	"scripts": {
 		"dev": "nodemon index.js"
 	},
 ```
-This script executes 'nodemon index.js' from the command line when ever I execute 'yarn dev' or 'npx dev' or 'npm run dev' on the command line. When we test 'yarn dev', it runs normal with a clean exit (mine doesn't and I'm assuming it has to do with having my server already setup remotely. I will not pursue fixing this issue.) Right now the, 'yarn dev' just runs the node file and exits because there is on long running process, and servers are long running processes.
+This script executes <code>yarn nodemon index.js</code> from the command line when ever I execute <code>yarn dev</code> or <code>npx dev</code> or <code>npm run dev</code> on the command line. When we test <code>yarn dev</code>, it runs normal with a clean exit (mine doesn't and I'm assuming it has to do with having my server already setup remotely. I will not pursue fixing this issue.) Right now the, <code>yarn dev</code> just runs the node file and exits because there is one long running process on the server.
 
 Once express is added, we will update 'index.js' to reflect:
 ```
@@ -80,7 +91,7 @@ Once express is added, we will update 'index.js' to reflect:
 
 // E - Express
 
-const express = require('express')//Need to say express is required to run.
+const express = require('express')//This tells the program express is required to run.
 const app = express()//Then need to call express as a function to initialize a new application.	 
 
 //Then you can specify some route, here for instance:
@@ -92,17 +103,16 @@ const app = express()//Then need to call express as a function to initialize a n
 app.get('/hello', (req,res) => {
 	res.send('hello world')
 })
-Then, once nodemon is added, append:
-
-//The final thing required is to start the server.
-//And we will listen to port 1337.
+```
+Then, once nodemon is added, the final thing required is to start the server, and we will listen to port 1337.
+```
 app.listen(1337, () => {
 	consol.log('Server started on port 1337')
 })
 ```
-Let's try to see the changes we have made by putting the location in a browser address bar. He goes to 'localhost:1337/hello' and sees 'hello world' on a white webpage with nothing else on it. Instead of 'localhost:1337/hello', I should be able to see it by replacing 'localhost' with the IP address of the server: '138.197.112.125:1337/hello'. (This is still a blank webpage for me.)
+Let's try to see the changes we have made by putting the location in a browser address bar. He goes to 'localhost:1337/hello' and sees 'hello world' on a white webpage with nothing else on it. Instead of 'localhost:1337/hello', I should be able to see it by replacing 'localhost' with the IP address of the server: '138.197.112.125:1337/hello'. (This is still a blank webpage for me in the process, currently it is fixed)
 
-Reminder, there is two servers running. The React server, which is a 'fake' server since it is not utilized in production. The second is the Node server, which is the actual production server. But, for now, we are developing as if we have 2 different servers. In production, the 'hello world' server would be updated automatically. You can achieve that at this phase of the setup process but you would have to a lot of patching and lose a lot of features such as: hot reloading, etc.
+Reminder, there is two servers running. The React server, which is a 'fake' server on my local PC since it is not utilized in production. The second is the Node server, which is the actual production server. But, for now, we are developing as if we have 2 different servers. In production, the 'hello world' server would be updated automatically. You can achieve that at this phase of the setup process but you would have to a lot of patching and lose a lot of features such as: hot reloading, etc.
 
 Now, let's create a very simple app to handle login, registration, and setting up our favorite code to be displayed on a dashboard. At this point he deletes all the code inside 'App.js' -> return statement (the default React html server):
 ```
