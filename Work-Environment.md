@@ -9,6 +9,12 @@ SSH into the server to view file structure and run commands from my windows comp
 
 [Github wiki markdown-guide](https://github.com/mattcone/markdown-guide/blob/master/_basic-syntax/line-breaks.md)
 
+### Install ssh on Windows 7
+I will need to install OpenSSH to connect to the server from Windows 7. [Instructions for installation](https://github.com/PowerShell/Win32-OpenSSH/wiki/Install-Win32-OpenSSH)
+
+Click on "MSI Install Instrutions".
+Click on "latest" to find the latest build of OpenSSH.
+Click on the "OpenSSH+Win64-v9.2.2.0.msi".
 
 
 **React Setup**:
