@@ -550,4 +550,5 @@ $ git symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
 Editing the HEAD was successful.
 
 # Install and Run React Locally on Windows 10
+git clone https://github.com/codedamn/full-mern-stack-video
 
