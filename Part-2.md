@@ -279,8 +279,6 @@ What are polyfills? Pollyfills allow you to use features that are not supported 
 
 https://github.com/crypto-browserify/cipher-base/issues/10
 
-Day 3 Let's start dating my work. (I don't have any records of how much progress on which days I have made, and I'm about three days into this.)
-
 Let's try that now. I ran command 'npm i stream' in the root directory and it installed 2 packages. Then I moved to 'client' folder and ran 'yarn build'. It says "Can't resolve 'util'..." So I ran 'npm i unitl' in the 'client' folder, and it installed 2 packages and told me there are 7 vulnerabilities.
 
 Let's try 'yarn build' again. It says, "Can't resolve 'buffer'...". So let's 'npm i buffer'. "added 3 packages". 'yarn build'. "can't resolve 'crypto'". 'npm i crypto'. It says "This package is no longer supported. It's now a built-in Node module. If you've depended on crypto, you should switch to the one that's built-in."
@@ -465,8 +463,6 @@ app.listen(80, () => {
 My 'index.js' has "app.get()" and his doesn't. Let's go back and look where the 'index.js' is located when I added the "app.get()". Video timestamp 10:37. It's the same file, but I think he never saved the file. Maybe it was like a note taking method to show us what 'yarn build' 'mv build/ ../server/static' will result us.  It was only about 3 minutes in the video.
 
 He says, "Ideally we would not have two folders to operate, but just the server folder to serve this yarn/front end folder to us. If you look inside our application(server/index.js), you will see we do serve anything when get() is called. This is why we added a get() "condition" to the 'index.js' file. Ideally all of these steps would go into a continuous indication pipeline like github actions. But we will start slowly on the server side and eventually shift it to a CSCD company pipeline where you don't have to worry about anything at all. We need to configure the server repository. We just need the get() method, and a way to start and restart the server using (VM2?). We need to serve the statics, and we can do that by passing it through a middleware called express(I personally have no idea what express is). Add "app.use(express.static('static')) just after "app.use(express.json())".  The 'static' is the folder name in the 'server' folder. 
-
-Day 6 
 
 I think the get() method is supposed to remain in the file since there will not be a required get() method if we do not save it. Watching the video, in the middle of nginx chapter, he adds the get() method with more substance later. I will leave the get() method in unless I run into an error that seems related to calling on port 80.
 
