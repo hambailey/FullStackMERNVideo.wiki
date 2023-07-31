@@ -40,19 +40,19 @@ root@ubuntu...~/$ git clone https://github.com/codedamn/full-mern-stack-video
 Setup Node
 
 But, node isn't installed yet. The steps to set up node are as follows.
-
+```
 $ apt-get update && apt-get install npm
-
+```
 
 Once that completes, check the version of node.
-
+```
 $ npm -v
-
+```
 
 For me, there is an error. Node can't be found. (Forgot which error.) A quick copy paste into google found a solution: Ubuntu 18.04 isn't able to handle this newer version of Node. The answer to this would be to roll back the version of node or upgrade ubuntu. so i decided to upgrade ubuntu to have the same version experience as the tutorial.
 
 I googled, "how to upgrade Ubuntu to 20.04" and followed the instructions on the terminal logged into the server. The first result was Ubuntu official documentation, but I found it to beat around the bush too much and lacked volume in commands. The second listing https://www.cyberciti.biz/faq/upgrade-ubuntu-18-04-to-20-04-lts-using-command-line/ had the commands I was looking for and I executed in this order.
-
+```
 $ apt update
 $ apt list --upgradable
 $ apt upgrade
@@ -61,27 +61,34 @@ $ apt --purge autoremove
 $ apt install update-manager-core
 $ do-release-upgrade
 $ reboot
+```
 This kicked me off the server. So, ssh back in and continue.
 
 Check Ubuntu version
-
+```
 $ lsb_release -a
+```
 Ubuntu is installed. Now check node version.
-
+```
 $ npm -v
+```
 Terminal displays the version of node now. Next is to install the node version manager.
-
+```
 $ npm i -g n
 $ n latest
+```
 Now reboot the terminal environment by logging out of the server and ssh back into it. Now node -v displays a version.
-
+```
 $ node -v
+```
 For this project, we will use yarn instead of npm. So, let's install the first version of yarn: Move into the client folder.
-
+```
 $ cd client/
+```
 install yarn.
-
+```
 $ npm i -g yarn@1
+```
 I guess '@1' means 1st version. We ideally would want one of the two folders serving our purposes instead of a client and server folder. We would rather the server folder serve the yarn to us. If we look in our application now, specifically at /server/index.js., we will see we are not served anything when we hit the 'get route' routine. We have to add a condition and send the index.html from build folder by inserting the following code just before app.listen().
 
 apt.get('*', () => {
@@ -92,8 +99,9 @@ The tutor expresses the above code needed to be added at this time only. If we l
 
 
 Yarn Build
+```
 $ yarn build
-
+```
 
 Here I run into another error:
 
@@ -208,7 +216,7 @@ He says to read about the issue here:
 
 https://alfilatov.com/posts/how-to-fix-security-vulnerabilities-in-npm-yarn-dependencies/
 
-This page is to follow up on the 'yarn audit fix' command request. Everyone says it doesn't exist. Let me try it in case it exists now and I haven't seen it yet. Result:
+This page is to follow up on the `yarn audit fix` command request. Everyone says it doesn't exist. Let me try it in case it exists now and I haven't seen it yet. Result:
 
 yarn audit v1.22.19
 warning package.json: No license field
