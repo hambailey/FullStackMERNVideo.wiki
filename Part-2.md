@@ -26,23 +26,24 @@ I followed his instructions for deploying a 'droplet' and had the site install u
 It gave me an IP address which I use to SSH from terminal in windows. (glad SSH is standard on windows cmd now)
 
 So I SSH into the instance as root.
-
+```
 $ ssh root@<IP>
+```
 **In digitalocean, there is no firewall applied by default. So, need to address that in the future.**
 
 
 
 In the deployed host environment, I cloned the mern project.
-
+```
 root@ubuntu...~/$ git clone https://github.com/codedamn/full-mern-stack-video
-
+```
 
 Setup Node
 
 But, node isn't installed yet. The steps to set up node are as follows.
 ```
 $ apt-get update && apt-get install npm
-'''
+```
 
 Once that completes, check the version of node.
 ```
@@ -313,15 +314,17 @@ Check if the packet (this case crypto-browserify is installed) There should be a
 If it doesnt exist: npm install crypto browsrify, then yarn add @[types/node@15.12.5](mailto:types%2Fnode@15.12.5) -D (for this node version)
 
 In node_modules\crypto-browserify edit package.json and add
-
+```
  , 
  "optionalDependencies": {},
  "browser": {
    "crypto": false
  },
+```
 (after devDependencies)
 
 under tsconfig.json add
+```
 "compilerOptions": {
 "paths":{
    "crypto":["node_modules/crypto-browserify"],
@@ -336,14 +339,15 @@ under angluar.json add
       "allowedCommonJsDependencies": ["crypto"],
       "allowedCommonJsDependencies": ["http"],
       "allowedCommonJsDependencies": ["https"],
-Did some random cleanup here: rm -r ~/node_modules package-lock.json package.json.
+```
+Did some random cleanup here: `rm -r ~/node_modules package-lock.json package.json`.
 
 Now the ~ folder has only folders: full-mern-stack-video and snap.
 
-Step 1: Check to see if the packet is installed: crypto-browserify (the folder /client/node_modules/crypto-browserify should exist). No, but folder 'crypto' is there. Probably from when I 'npm i crypto' from the 'client' folder. Since I am not supposed to use 'crypto', I will uninstall it: 'npm uninstall crypto'.
+Step 1: Check to see if the packet is installed: crypto-browserify (the folder /client/node_modules/crypto-browserify should exist). No, but folder 'crypto' is there. Probably from when I `npm i crypto` from the 'client' folder. Since I am not supposed to use 'crypto', I will uninstall it: `npm uninstall crypto`.
 
 Step 2:
-
+```
 $ npm i crypto-browserify
 npm ERR! code E404
 npm ERR! 404 Not Found - GET https://registry.npmjs.org/crpyto-browserify - Not found
@@ -355,16 +359,20 @@ npm ERR! 404 tarball, folder, http url, or git url.
 
 npm ERR! A complete log of this run can be found in:
 npm ERR!     /root/.npm/_logs/2023-03-11T08_02_20_073Z-debug-0.log
+```
 I didn't follow the directions exactly on purpose. I thought that it was a typo because 'browserify' is spelled 'browsrify' and it is two arguements, 'crypto' and 'browsrify', instead of one arguement, 'crypto-browsrify'. I will now try the 2 arguement method, which will, I assume, reinstall 'crypto'. Result: 'browsrify@' is not in this registry.
 
-'npm i crypto browserify'. Success. New warning of deprecation: "[querystring@0.2.0](mailto:querystring@0.2.0): The querystring API is considered Legacy. new code shoulde use the URLSearchParams API instead. added 131 packages."
+`npm i crypto browserify`. Success. New warning of deprecation: 
+```
+[querystring@0.2.0](mailto:querystring@0.2.0): The querystring API is considered Legacy. new code shoulde use the URLSearchParams API instead. added 131 packages.
+```
 
-Step 3: yarn add @[types/node@15.12.5](mailto:types%2Fnode@15.12.5) -D I assume I change the version in the command to the version of node I am currently using. Speaking of, how old is this answer? Only 1 year 8 months. I would consider this optimal, if not current.
-
+Step 3: `yarn add @[types/node@15.12.5]`(mailto:types%2Fnode@15.12.5) -D `I assume I change the version in the command to the version of node I am currently using. Speaking of, how old is this answer? Only 1 year 8 months. I would consider this optimal, if not current.
+```
 $ node -v
 v18.14.2
 Executed. Working. Fetching 1321 packages. Linking 34,726 dependencies. Done.
-
+```
 Step 4: navigate to node_modules/crypto-browserify and edit package.json. Success. Now to relearn how to edit server files: notepad++. ctrl+f 'optionalD', there it is. This snippet is already there.
 
 Step 5: navigate to tsconfig.json. Where is this file? Google: 'where is tsconfig.json react'. 2nd result: "It is in the root of your project folder... If it isn't make one as below."
@@ -372,7 +380,7 @@ Step 5: navigate to tsconfig.json. Where is this file? Google: 'where is tsconfi
 https://stackoverflow.com/questions/60220648/where-can-i-find-tsconfig-json-file-in-my-react-native-project
 
 https://facebook.github.io/react-native/docs/typescript
-
+```
 {
   "compilerOptions": {
     "allowJs": true,
@@ -393,8 +401,11 @@ https://facebook.github.io/react-native/docs/typescript
     "jest.config.js"
   ]
 }
+```
+```
 $ cd ~
 $ touch tsconfig.json
+```
 Open in notepad++, paste, edit, saved.
 
 Step 6: edit angular.json. Where is this file?  Hang on. MERN... MEAN.... Doesn't angular take the place of react? Am I configging the wrong program? If I scroll down this blog page to the 2nd comment, I will see "fallback" for ReactJS... the same "fallback" that is mentioned in the command line errors. I should switch to this method. Let's undo some stuff I did, but leave the package installed as that is step 1 of the new method.
@@ -404,7 +415,7 @@ Step 1: undo stuff. I'll delete tsconfig.json. I guess that is all I will undo.
 Step 2: install crypto-browserify (I'm not going to do this as it's already installed)
 
 Step 3: edit webpack.config.js located in node_modules/react-scripts/config/ . And add code to it:
-
+```
 module.exports = function (webpackEnv) {
   ...
   return {
@@ -419,13 +430,14 @@ module.exports = function (webpackEnv) {
     }
   }
 }
+```
 Oh, look! The 'fallback' mentioned in command line errors. Ok, opening in notepad++, ctrl+f 'module.e', scrolled allllll the waaaay doooown past stuuufff to 'return{', then down past 'target:' past 'output:' past 'optimization: ... cache: ... resolve: ... alias: ...' and after 'plugins:', I created 'fallback:', edit, saved. "This solution works with warnings." 
 
-'yarn build'?
+`yarn build`?
 
 
-
-It built... 
+## It built... 
+```
 yarn run v1.22.19pu-1gb-nyc3-01:~# cd full-mern-stack-video/client/
 $ react-scripts build
 Creating an optimized production build... react-router/
@@ -457,6 +469,7 @@ Find out more about deployment here:
   https://cra.link/deployment
 
 Done in 45.12s.
+```
 I guess I can reference the youtube video again and close all those tabs related to 'yarn build'.
 
 Step 1: "Now, in the build folder, we have all we need to serve a static location in terms of the website." Now we will move the build folder into the server folder and call it 'static' because we want the server to handle everything, not client and server: 'mv build/ ../server/static'. Success.
@@ -464,27 +477,33 @@ Step 1: "Now, in the build folder, we have all we need to serve a static locatio
 Step 2: Move into the 'server' folder and execute 'yarn' to install all the modules the server will need.
 
 Step 3: edit 'index.js' in 'server' folder and set port to '80':
-
+```
 app.listen(80, () => {
      console.log('Server started on 1337')
 })
+```
 My 'index.js' has "app.get()" and his doesn't. Let's go back and look where the 'index.js' is located when I added the "app.get()". Video timestamp 10:37. It's the same file, but I think he never saved the file. Maybe it was like a note taking method to show us what 'yarn build' 'mv build/ ../server/static' will result us.  It was only about 3 minutes in the video.
 
 He says, "Ideally we would not have two folders to operate, but just the server folder to serve this yarn/front end folder to us. If you look inside our application(server/index.js), you will see we do serve anything when get() is called. This is why we added a get() "condition" to the 'index.js' file. Ideally all of these steps would go into a continuous indication pipeline like github actions. But we will start slowly on the server side and eventually shift it to a CSCD company pipeline where you don't have to worry about anything at all. We need to configure the server repository. We just need the get() method, and a way to start and restart the server using (VM2?). We need to serve the statics, and we can do that by passing it through a middleware called express(I personally have no idea what express is). Add "app.use(express.static('static')) just after "app.use(express.json())".  The 'static' is the folder name in the 'server' folder. 
 
 I think the get() method is supposed to remain in the file since there will not be a required get() method if we do not save it. Watching the video, in the middle of nginx chapter, he adds the get() method with more substance later. I will leave the get() method in unless I run into an error that seems related to calling on port 80.
 
-So, I add edit the 'server' folder 'index.js' to have:
-
+So, I edit the 'server/index.js' to have:
+```
 app.use(express.json())
 app.use(express.static('static')) //the expression inside the apostrophes is the file name.
 
 mongoose.connect('mongodb://localhost:27017/full-mern-stack-video')
-Run: 'node index.js'. Result: "should be a mongodb error," he says, "of course', like I should know why haha. I see:
-
+```
+```
+$ node index.js
+```
+should be a mongodb error," he says, "of course', like I should know why haha. I see:
+```
 MongoNetworkError: failed to connect to server
+```
 There is a deprecation warning for future reference:
-
+```
 (node:184380) DeprecationWarning: current URL string parser is deprecated, and will be removed in a future version. To use the new parser, pass option { useNewUrlParser: true } to MongoClient.connect.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 (node:184380) [MONGODB DRIVER] Warning: Current Server Discovery and Monitoring engine is deprecated, and will be removed in a future version. To use the new Server Discover and Monitoring engine, pass option { useUnifiedTopology: true } to the MongoClient constructor.
@@ -492,6 +511,7 @@ Server started on 1337
 /root/full-mern-stack-video/server/node_modules/mongodb/lib/core/topologies/server.js:441
           new MongoNetworkError(
           ^
+```
 "The good thing about node is you would not expect this to fail if this was before node v14 or v15. Afterward the promise actually crash our application, which is a good thing, because we cannot start the application if the database is down or the promise is failing.  So, the next thing is we need to install MongoDB."
 
 
