@@ -42,7 +42,7 @@ Setup Node
 But, node isn't installed yet. The steps to set up node are as follows.
 ```
 $ apt-get update && apt-get install npm
-```
+'''
 
 Once that completes, check the version of node.
 ```
