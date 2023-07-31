@@ -179,18 +179,21 @@ Let's try changing the Webpack
 David is the 3rd comment on this stackoverflow page. He says something along the lines of: Since downgrading the node version would expose this project to security holes in the [SSL (Secure Sockets Layer) is a protocol for establishing secure links between networked computers. ] provider. This fix also broke related packages in NPM. If you upgrade Node without also upgrading SSL packages in package.json, you will get this envelope error.
 
 He says using the following command will fix most users' problem. He warns that more complex builds could pull in more insecurities that can potentially break the project by using this command. He also notes that yarn users may yield incomplete results.
-
+```
 $ npm audit fix --force
+```
 For the reason of potentially increasing security risk, I will try to pursue changing the Webpack config file. I will try to find out the version of Webpack I have installed. Ricky's answer from 2017 suggests trying these commands:
-
-$ webpack -version or webpack -v
+```
+$ webpack -version
+$ webpack -v
 $ npm list webpack
 $ yarn list webpack
-'webpack --v' resulted in 'webpack not installed'. So I tried npm and get the version 4.44.2. Oh, 'webpack -v' gives me the correct version, as well as 'yarn list'.
+```
+`webpack --v` resulted in 'webpack not installed'. So I tried npm and get the version 4.44.2. Oh, `webpack -v` gives me the correct version, as well as `yarn list`.
 
 I don't understand where the webpack.config.js file is. It seems I need to make one, but I dare not at my experience level.
 
-Luke Hutchison replies to David with: npm audit fix --force is the only thing that worked for me, but I also had to upgrade all package dependencies in my project first:
+Luke Hutchison replies to David with: `npm audit fix --force` is the only thing that worked for me, but I also had to upgrade all package dependencies in my project first:
 
 https://nodejs.dev/en/learn/update-all-the-nodejs-dependencies-to-their-latest-version/
 
@@ -202,23 +205,26 @@ So, Let us try updating the Node.js dependencies before continuing the Webpack u
 
 Update Node.js Dependencies
 Luke Hutchison's link is a 'page not found.' 'vanowm' said npm update did the trick. I think I did that already but I'm tired so I'll try it again. Yes, it was already up to date. force fix didn't fix vanowm's problem so maybe it is a dependency of both commands to fix this problem. Well, maybe I can try the following command to light handedly try to fix the problem.
-
+```
 $ npm audit fix
+```
 Vadorequest says yarn users will have to use npm to fix this. Here is their link to supporting documentation. Stackoverflow: '[is there a yarn alternative for npm audit?](https://stackoverflow.com/questions/51732435/is-there-a-yarn-alternative-for-npm-audit)' asked 4 years 7 months ago. Comment under question mentions it is handled by yarn now. Let's aim for using yarn to fix it.
 
 https://alfilatov.com/posts/how-to-fix-security-vulnerabilities-in-npm-yarn-dependencies/
 
-This site mentions a 'yarn update'. I haven't done that yet. This command doesn't work in the master folders of 'client' or in 'client'. Here, it says to run 'npm audit fix' without '--force' as '--force' will introduce dependencies that may not be compatible with current dependencies. I will now try this command from the project root directory. Return: 'up to date'.
+This site mentions a `yarn update`. I haven't done that yet. This command doesn't work in the master folders of 'client' or in 'client'. Here, it says to run `npm audit fix` without '--force' as '--force' will introduce dependencies that may not be compatible with current dependencies. I will now try this command from the project root directory. Return: 'up to date'.
 
 Sahil Jain says to reinstall the package to its newer version by using
-
+```
 $ yarn add <package_name>
+```
 He says to read about the issue here:
 
 https://alfilatov.com/posts/how-to-fix-security-vulnerabilities-in-npm-yarn-dependencies/
 
-This page is to follow up on the `yarn audit fix` command request. Everyone says it doesn't exist. Let me try it in case it exists now and I haven't seen it yet. Result:
-
+This page is to follow up on the `yarn audit fix` command request. Everyone says it doesn't exist. Let me try it in case it exists now and I haven't seen it yet.
+```
+$ yarn audit fix
 yarn audit v1.22.19
 warning package.json: No license field
 info No lockfile found.
@@ -226,6 +232,7 @@ warning No license field
 warning [nvm@0.0.4](mailto:nvm@0.0.4): This is NOT the correct nvm. Visit https://nvm.sh/ and use the curl command to install it.
 0 vulnerabilities found - Packages audited: 2
 Done in 0.50s.
+```
 Does this mean the command exists? Lets try the more general 'yarn audit.' Result: it's the same output. Why is the nvm v0.0.4? A google for this question #1 results in yet another reference to "yarn-audit-fix". There are multiple references to this code called "yarn-audit-fix".
 
 https://www.npmjs.com/package/yarn-audit-fix/v/7.1.1
@@ -236,15 +243,20 @@ The following website says 'yarn upgrade' will update dependencies to their late
 
 https://classic.yarnpkg.com/lang/en/docs/cli/upgrade/
 
-Let's try 'yarn build' now. The same envelope error persists. Let's go for the yarn-audit-fix.
+Let's try `yarn build` now. 
+```
+$ yarn build
+```
+The same envelope error persists. Let's go for the yarn-audit-fix.
 
 I see mention of deleting package-lock.json to avoid dependency desync.
 
 I googled: 'can i have a package-lock.json and use yarn'.
 
 1st result, says yarn natively imports dependencies from package-lock.json via the command:
-
+```
 $ yarn import
+```
 https://github.com/imsnif/synp
 
 I tried to import to yarn. Result: "Lockfile already exists, not importing."
@@ -263,9 +275,10 @@ I checked to see if I have webpack installed: 'webpack -v' results in command no
 https://www.freecodecamp.org/news/error-error-0308010c-digital-envelope-routines-unsupported-node-error-solved/
 
 says to upgrade 'react scripts' to version 5+. Let's check the version I have: I check the JSON file in /full-mern-stack-video/client/ and it says "react-scripts": "4.0.3". To update, execute 2 commands:
-
+```
 $ npm uninstall react-scripts
 $ npm install react-scripts
+```
 I execute in the root project directory and it says "up to date, audited 3 packages in 381ms   found 0 vulnerabilities". I installed it here also, and it did a bunch of things and now i have 6 vulnerabilities. It created JSON files in the root directory which doesn't match the youtube video, so I will uninstall and try again in the 'client' folder. I had just uninstalled 1413 packages from the root directory. Uninstalling in the client directory didn't remove any files, as if it wasn't installed.
 
 Ah, I had tried to execute on 'client' from the root directory and it must have not changed directories for executing the command: 'npm uninstall full-mern-stack-video/client/react-scripts'. Now it did a lot of stuff leaving 1 moderate vulnerability. So let's reinstall here in the 'client' folder. THANK GOODNESS! NOW IT SAYS I HAVE VULNERABILITIES!!! That has been missing this whole time. Running 'npm audit fix' now. I still have the 7 vulnerabilities that "can" be fixed with 'npm audit fix --force", but I'll try to run 'yarn build' anyway. I got a different error!:
@@ -290,21 +303,36 @@ https://github.com/crypto-browserify/cipher-base/issues/10
 
 Let's try that now. I ran command 'npm i stream' in the root directory and it installed 2 packages. Then I moved to 'client' folder and ran 'yarn build'. It says "Can't resolve 'util'..." So I ran 'npm i unitl' in the 'client' folder, and it installed 2 packages and told me there are 7 vulnerabilities.
 
-Let's try 'yarn build' again. It says, "Can't resolve 'buffer'...". So let's 'npm i buffer'. "added 3 packages". 'yarn build'. "can't resolve 'crypto'". 'npm i crypto'. It says "This package is no longer supported. It's now a built-in Node module. If you've depended on crypto, you should switch to the one that's built-in."
-
-'yarn build'. Same "Can't resolve 'crypto'" error. Let's try doing the description it has given me for each 'yarn build' error: 
-
+Let's try `$ yarn build` again. It says, `Can't resolve 'buffer'...`. So let's
+```
+$ npm i buffer
+added 3 packages
+```
+```
+$ yarn build
+can't resolve 'crypto'
+```
+```
+$ npm i crypto
+This package is no longer supported. It's now a built-in Node module. If you've depended on crypto, you should switch to the one that's built-in.
+```
+```
+yarn build
+Can't resolve 'crypto'
+```
+Let's try doing the description it has given me for each 'yarn build' error: 
+```
 If you want to include a polyfill, you need to:
         - add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
         - install 'crypto-browserify'
 If you don't want to include a polyfill, you can use an empty module like this:
         resolve.fallback: { "crypto": false }
+```
 Google: 'yarn module not found crypto'. 1st result: 
 
 https://stackoverflow.com/questions/68271637/module-not-found-error-cant-resolve-crypto-in
 
 Let's try the top comment:
-
 So I was googling this issue and had a LOT of problems finding a solution. So i would like to share it with you:
 
 First of all this can happen not only with crypto but other stuff like http, https, os and so on.
