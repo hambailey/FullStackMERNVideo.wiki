@@ -454,10 +454,10 @@ module.exports = function (webpackEnv) {
         // Here paste
         crypto: require.resolve("crypto-browserify"),
 
-      }
-    }
-  }
-}
+      },
+    },
+  };
+};
 ```
 Oh, look! The 'fallback' mentioned in command line errors. Ok, opening in notepad++, ctrl+f 'module.e', scrolled allllll the waaaay doooown past stuuufff to 'return{', then down past 'target:' past 'output:' past 'optimization: ... cache: ... resolve: ... alias: ...' and after 'plugins:', I created 'fallback:', edit, saved. "This solution works with warnings." 
 
