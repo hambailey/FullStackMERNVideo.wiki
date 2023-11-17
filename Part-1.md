@@ -12,6 +12,8 @@ He says that we will be taking a look at every part of the application. He creat
 
 > Test
 
+`npx create-react-app client`
+
 ```
 npx create-react-app client
 ```
