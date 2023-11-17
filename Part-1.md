@@ -22,9 +22,11 @@ npx create-react-app client
 
 index.js:
 
-`// MERN = Mongo + Express + React + NodeJS (You have to be using NodeJS if you are using Express, so redundant.)`
-`// Development = NodeJS server + React server`
-`// Production = NodeJS server + static react files`
+```
+// MERN = Mongo + Express + React + NodeJS (You have to be using NodeJS if you are using Express, so redundant.)
+// Development = NodeJS server + React server
+// Production = NodeJS server + static react files
+```
 
 ### Chapter Initialize Node App
 First step is to initialize the project. In the 'server' directory, execute <code>yarn init</code>
