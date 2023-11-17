@@ -1,3 +1,5 @@
+<!-- language-all: lang-js -->
+
 # Part 1 (Second Video Watched)
 
 ## Part 1
@@ -43,9 +45,11 @@ yarn
 ...which I've done previously. This creates files in the directory. This starts a yarn project on port 3000 by default. When you are deploying this on production (on a real website/server), you will not have a react server running, because React is only html, css, and javascript. At the end of the day, React is just javascript. The reason you need a server is React needs a transpilation step. JSX visual aid, modern javascript syntax, needs a transpilation step. Sobeebell(?), webpack, all this stuff, is sitting in the server doing that as you type, the hot reloading stuff and without actually defishing(?) anything. All of that stuff happens. But the moment that happens, you see that on the screen, it refreshes in all the things. You don't necessarily need that on a production server. 
 
 We have our React app up and ready on the server. We also want to have our server in place for the next step. We have covered React in MERN, now we need to: (I have not done this command in this project so I will navigate to the 'server' folder on the server and execute this command).
+
 ```
 $ yarn init
 ```
+
 "If you are using npm, you can just use <code>npm init</code>." He just keeps the default options. "You can also specify -y flag for <code>yarn init</code>. You can see we have a package.json file here." Here he links a video on 'How to install npm and node on windows/mac/linux.'!
 
 I could have used that earlier. Maybe I would have worked on the Part 1 video first if it were a little more obvious that the Part 2 video actually was part 2 in a series. "Once you have done that, you will see it is very easy to setup a project."
@@ -61,12 +65,15 @@ saved 1 new dependency
 v4.18.2
 ```
 And the version is the same. "This will install the ExpressJS package inside the 'server' folder." Upon executing this command, you will see this listed in the 'package.json' dependencies. If we edit the HTML in 'App.js', it will now refresh the React server automatically to update the changes. Similarly, if we add nodemon, the server will automatically update settings so we don't have to manually manage the server for updates. Here we add:
+
 ```
 $ yarn add nodemon
 ```
+
 "Here we can see the React server running which will reflect the '~/full-mern-stack-video/client/src/App.js' contents on the webpage" (My server does not display since I did the second video first. I will push through and replicate the steps in this video to achieve the 'App.js' displaying on the webpage). 
 
 His 'App.js' is way different from mine already.  What did I miss? Currently, his 'App.js' is:
+
 ```
 import logo from './logo.svg'
 import './App.css'
@@ -94,16 +101,20 @@ function App(){
 
 export default App;
 ```
+
 At this point, he adds a script to 'package.json': "dev": "nodemon index.js"
+
 ```
 "license": "MIT",
 	"scripts": {
 		"dev": "nodemon index.js"
 	},
 ```
+
 This script executes <code>yarn nodemon index.js</code> from the command line when ever I execute <code>yarn dev</code> or <code>npx dev</code> or <code>npm run dev</code> on the command line. When we test <code>yarn dev</code>, it runs normal with a clean exit (mine doesn't and I'm assuming it has to do with having my server already setup remotely. I will not pursue fixing this issue.) Right now the, <code>yarn dev</code> just runs the node file and exits because there is one long running process on the server.
 
 Once express is added, we will update 'index.js' to reflect:
+
 ```
 // MERN = Mongo + Express + React + Node
 
@@ -126,17 +137,21 @@ app.get('/hello', (req,res) => {
 	res.send('hello world')
 })
 ```
+
 Then, once nodemon is added, the final thing required is to start the server, and we will listen to port 1337.
+
 ```
 app.listen(1337, () => {
 	consol.log('Server started on port 1337')
 })
 ```
-Let's try to see the changes we have made by putting the location in a browser address bar. He goes to 'localhost:1337/hello' and sees 'hello world' on a white webpage with nothing else on it. Instead of 'localhost:1337/hello', I should be able to see it by replacing 'localhost' with the IP address of the server: '138.197.112.125:1337/hello'. (This is still a blank webpage for me in the process, currently it is fixed)
 
-Reminder, there is two servers running. The React server, which is a 'fake' server on my local PC since it is not utilized in production. The second is the Node server, which is the actual production server. But, for now, we are developing as if we have 2 different servers. In production, the 'hello world' server would be updated automatically. You can achieve that at this phase of the setup process but you would have to a lot of patching and lose a lot of features such as: hot reloading, etc.
+Let's try to see the changes we have made by putting the location in a browser address bar. He goes to `localhost:1337/hello` and sees 'hello world' on a white webpage with nothing else on it. Instead of `localhost:1337/hello`, I should be able to see it by replacing `localhost` with the IP address of the server: `138.197.112.125:1337/hello`. (This is still a blank webpage for me in the process, currently it is fixed)
+
+Reminder, there is two servers running. The React server, which is a 'fake' | 'development environment' server on my local PC since it is not utilized in production. The second is the Node server | 'the production environment', which is the actual production server. But, for now, we are developing as if we have 2 different servers. In production, the 'hello world' server would be updated automatically once the development code is submitted to github. You can achieve that at this phase of the setup process but you would have to a lot of patching and lose a lot of features such as: hot reloading, etc.
 
 Now, let's create a very simple app to handle login, registration, and setting up our favorite code to be displayed on a dashboard. At this point he deletes all the code inside 'App.js' -> return statement (the default React html server):
+
 ```
 import { useState } from 'react'
 import './App.css'
@@ -182,28 +197,33 @@ function App(){
 
 export default App
 ```
-The webpage now has a registration with 3 text fields and a submit button. Now it tries to redirect you to a new webpage and we will manage that by changing '<form>' to '<form onSubmit={registerUser}>', and inserting after the constants (I fixed comments to work correctly in HTML here. Can't tell before since the webpage doesn't display):
 
+The webpage now has a registration with 3 text fields and a submit button. Now it tries to redirect you to a new webpage and we will manage that by changing `<form>` to `<form onSubmit={registerUser}>`, and inserting after the constants (I fixed comments to work correctly in HTML here. Can't tell before since the webpage doesn't display):
 
-
-
-
-We are going to have an '/api/register' route where we will pass the body as the following object: 'JSON.stringify{name,email,password}'. This data will be sent to the backend. We also need to tell the backend we are sending it as a content type of 'application/json'. This is necessary because there are a lot of content types (binary, UML, etc., ...). We will be waiting for the response of the fetch. After the 'response', we will also try to convert the data into a json format: 'const data = await response.json()' and just add a 'console.log(data)' on the end of the 'registerUser()'.
+We are going to have an `/api/register` route where we will pass the body as the following object: `JSON.stringify{name,email,password}`. This data will be sent to the backend. We also need to tell the backend we are sending it as a content type of `application/json`. This is necessary because there are a lot of content types (binary, UML, etc., ...). We will be waiting for the response of the fetch. After the `response`, we will also try to convert the data into a json format: `const data = await response.json()` and just add a `console.log(data)` on the end of the `registerUser()`.
 
 This end the first part and leads us into requiring a link between the front end and back end. But, before we do that, we forgot to register the event. Update to:
+
 ```
 		async function registerUser(event){
 			event.preventDefault()
-```			
-We need this for the form default behavior is to 'onSubmit' the user data '{registerUser}' redirect to that particular page which we have specified as an action.
+```
 
-He gets error: "failed to execute 'fetch' on 'Window' ". So, he updates the code with the following:
+We need this for the form default behavior is to `onSubmit` the user data `{registerUser}` redirect to that particular page which we have specified as an action.
+
+He gets error: 
+
+> failed to execute 'fetch' on 'Window'.
+
+So, he updates the code with the following:
+
 ```
 			const response = await fetch('http://137.197.112.125:1337/api/register', {
 				method: 'POST',
 				headers: {
 ```
-Now we get regular errors, which are fine: "access to 'fetch' blocked by CORS...". We will fix this error now.
+
+Now we get regular errors, which are fine: >access to 'fetch' blocked by CORS... We will fix this error now.
 
 Setting up the CORS policy in 'index.js'. We will add package 'cors' through the command line on the remote server.
 ```
