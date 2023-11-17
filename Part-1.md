@@ -1,15 +1,21 @@
 # Part 1 (Second Video Watched)
+
 ## Part 1
+
 [MERN Stack Full Tutorial | User authentication, JWT, Node.js, MongoDB, React and more](https://www.youtube.com/watch?v=Ejg7es3ba2k) (Youtube)
 
 I worked my way through Part 2 of the tutorials and seem to be missing some work in initializing React, such as the login text fields displayed on the website in the video. They are not on my website. I will now work my way through the Part 1 of the series.
 
-
 ### Chapter Initialize React App
+
 He says that we will be taking a look at every part of the application. He creates a file called server/index.js. We will start by setting up a simple React app since React can run stand alone. He executes in the root folder of the project (full-mern-stack-video)
+
+> Test
+
 ```
 npx create-react-app client
 ```
+
 (I am not doing this since I did this at the beginning of watching the other video.) This initializes the react server locally under '~/full-mern-stack-video/client' since I ran the command form the 'full-mern-stack-video' directory. I'm not sure why some files were different causing my login text fields to not be created on my website, but they are created on his video. That is why I am working through Part 1.
 
 index.js:
