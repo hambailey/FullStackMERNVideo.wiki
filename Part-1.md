@@ -12,7 +12,10 @@ He says that we will be taking a look at every part of the application. He creat
 
 > Test
 
-`npx create-react-app client`
+    <html>
+      <h1>
+      </h1>
+    </html>
 
 ```
 npx create-react-app client
