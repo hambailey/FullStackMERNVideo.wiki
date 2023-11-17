@@ -16,7 +16,7 @@ He says that we will be taking a look at every part of the application. He creat
 npx create-react-app client
 ```
 
-(I am not doing this since I did this at the beginning of watching the other video.) This initializes the react server locally under '~/full-mern-stack-video/client' since I ran the command form the 'full-mern-stack-video' directory. I'm not sure why some files were different causing my login text fields to not be created on my website, but they are created on his video. That is why I am working through Part 1.
+(I am not doing this since I did this at the beginning of watching the other video.) This initializes the react server locally under '~/full-mern-stack-video/client' since I ran the command from the 'full-mern-stack-video' directory. I'm not sure why some files were different causing my login text fields to not be created on my website, but they are created on his video. That is why I am working through Part 1.
 
 index.js:
 
@@ -27,15 +27,20 @@ index.js:
 ```
 
 ### Chapter Initialize Node App
-First step is to initialize the project. In the 'server' directory, execute <code>yarn init</code>
+
+First step is to initialize the project. In the 'server' directory, execute `yarn init`
+
 ```
 yarn init
 ```
+
 He navigates to the client folder and executes
+
 ```
 yarn
 ```
- which I've done previously. This creates files in the directory. This starts a yarn project on port 3000 by default. When you are deploying this on production (on a real website/server), you will not have a react server running, because React is only html, css, and javascript. At the end of the day, React is just javascript. The reason you need a server is React needs a transpilation step. JSX visual aid, modern javascript syntax, needs a transpilation step. Sobeebell(?), webpack, all this stuff, is sitting in the server doing that as you type, the hot reloading stuff and without actually defishing(?) anything. All of that stuff happens. But the moment that happens, you see that on the screen, it refreshes in all the things. You don't necessarily need that on a production server. 
+
+...which I've done previously. This creates files in the directory. This starts a yarn project on port 3000 by default. When you are deploying this on production (on a real website/server), you will not have a react server running, because React is only html, css, and javascript. At the end of the day, React is just javascript. The reason you need a server is React needs a transpilation step. JSX visual aid, modern javascript syntax, needs a transpilation step. Sobeebell(?), webpack, all this stuff, is sitting in the server doing that as you type, the hot reloading stuff and without actually defishing(?) anything. All of that stuff happens. But the moment that happens, you see that on the screen, it refreshes in all the things. You don't necessarily need that on a production server. 
 
 We have our React app up and ready on the server. We also want to have our server in place for the next step. We have covered React in MERN, now we need to: (I have not done this command in this project so I will navigate to the 'server' folder on the server and execute this command).
 ```
