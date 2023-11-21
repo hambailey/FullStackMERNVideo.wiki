@@ -223,55 +223,77 @@ So, he updates the code with the following:
 				headers: {
 ```
 
-Now we get regular errors, which are fine: >access to 'fetch' blocked by CORS... We will fix this error now.
+Now we get regular errors, which are fine:
 
-Setting up the CORS policy in 'index.js'. We will add package 'cors' through the command line on the remote server.
+> access to 'fetch' blocked by CORS...
+
+We will fix this error now.
+
+Setting up the CORS policy in `index.js`. We will add package `cors` through the command line on the remote server.
+
 ```
 $ yarn add cors
 "Saved 1 new dependency." Success.
 ```
-What does 'cors' do? Normally, the React registration webpage would resolve on the NodeJS webpage (server). So you probably don't need 'cors' on production, but 'cors' is required when you are developing because browsers require certain security measures and 'cors' is one of them. (Seems like we don't have 'cors' in the React server by default.) Once installed, we call it from the 'index.js':
+
+What does `cors` do? Normally, the React registration webpage would resolve on the NodeJS webpage (server). So you probably don't need `cors` on production, but `cors` is required when you are developing because browsers require certain security measures and `cors` is one of them. (Seems like we don't have `cors` in the React server by default.) Once installed, we call it from the `index.js`:
+
 ```
 const app = express()//Then need to call express as a function to initialize a new application.	 
 const cors = require('cors')
 
 app.use(cors())
 ```
-We will just say that 'cors' is a middleware. (and he types up the code 'app.use(cors())'). Middleware is just a function that manipulates the response and in most cases, passes the response to the next function. It sets correct headers on the response to get Chrome to allow communication with cross origins. This is a cross origin because of the different routes: his 'cors' error says "Access to the fetch at 'http://localhost:1337/apy/register' ... origin 'http://localhost:3000/'. If they were all on the same port, it would not be cross origin.
+
+We will just say that `cors` is a middleware. (and he types up the code `app.use(cors())`). Middleware is just a function that manipulates the response and in most cases, passes the response to the next function. It sets correct headers on the response to get Chrome to allow communication with cross origins. This is a cross origin because of the different routes: his `cors` error says
+
+> "Access to the fetch at 'http://localhost:1337/apy/register' ... origin 'http://localhost:3000/'.
+
+If they were all on the same port, it would not be cross origin.
 
 Let us start our server again:
+
 ```
 $ node build/regenerateAllCertificates.js
 $ yarn dev
 ```
-He uses this node command, but 'regenerate...' is not in my 'build' folder, which as you'll know we change the name of the 'build' folder to 'static' in the second video when we moved it into the 'server' folder from the 'client' folder. Now when you submit a user registration on the webpage, you should get an error 'Uncaught (in promise) syntax error: Unexpected token < in JSON...' because we are receiving the wrong response.
 
-Now it is time to setup a handler called 'app.post' for '/api/register'. (app.get is overwritten) "We can just go ahead and say 'res.json({ status: 'ok' }) (inside app.post). But how do we get the body? (from what to what? please define!) Which they use it as <passive? password?> (I can't understand this guys accent and partial sentences sometimes). This 'console.log(req.body)' returns undefined. We are receiving the body, but it is not available on the request.body syntax. This route (/api/register) does not know you are passing JSON. So, insert 'app.use(express.json())'.
+He uses this node command, but 'regenerate...' is not in my `build` folder, which as you'll know we changed the name of the `build` folder to `static` in the second video when we moved it into the `server` folder from the `client` folder. Now when you submit a user registration on the webpage, you should get an error:
+
+> Uncaught (in promise) syntax error: Unexpected token < in JSON...
+
+because we are receiving the wrong response.
+
+Now it is time to setup a handler called `app.post` for `/api/register`. (app.get is overwritten) "We can just go ahead and say 'res.json({ status: 'ok' }) (inside app.post). But how do we get the body? (from what to what? please define!) Which they use it as <passive? password?> (I can't understand this guys accent and partial sentences sometimes). This `console.log(req.body)` returns undefined. We are receiving the body, but it is not available on the `request.body` syntax. This route (/api/register) does not know you are passing JSON. So, insert `app.use(express.json())`.
+
 ```
-app.post('/api/register', (req,res) => {
-	
+app.post('/api/register', (req,res) => {	
 	console.log(req.body)
 	res.json({ status: 'ok'})
 })
 app.use(cors())
 app.use(express.json())
 ```
-This line tells it to pass anything that comes as body to be in the format JSON, and populates the body so that body is not undefined (location of undefined? the route '/api/register? nodejs server?).
 
-We are basically done with Express and Node in the MEN stack. Now we need to link MongoDB. We will do that by installing package 'mongoose'.
+This line tells it to pass anything that comes as body to be in the format JSON, and populates the body so that body is not undefined (location of undefined? the route '/api/register'? nodejs server?).
+
+We are basically done with Express and Node in the MEN stack. Now we need to link MongoDB. We will do that by installing package `mongoose`.
+
 ```
-yarn add mongoose
-"Success Saved lockfile.
+$ yarn add mongoose
+Success Saved lockfile.
 
 Success Saved 17 new dependencies"
 ```
-"Mongoose allows us to define models and work with MongoDB. Mongoose is a (<oh-ah-dem>ohahtem?O ah dim?O.R.M.? O.R.dem?) which allows you to connect to MongoDB. But it can be used for data validation and schema validation. Create file 'server/models/user.model.js (you can call it user.js or what ever you want to do)'. (We already have this file since we imported files after Part 1 was completed.) 
+
+"Mongoose allows us to define models and work with MongoDB. Mongoose is a (<oh-ah-dem>ohahtem?O ah dim?O.R.M.? O.R.dem?) which allows you to connect to MongoDB. But it can be used for data validation and schema validation. Create file `server/models/user.model.js` (you can call it user.js or what ever you want to do)'. (We already have this file since we imported files after Part 1 was completed.) 
 
 1st thing you want to do is get mongoose: <code>const mongoose = require('mongoose')</code>.
 
 And you want to define a model: <code>const User = new mongoose.Schema({})</code>.
 
-It should have properties like: name, email, password, quote. And we want to say it belongs to a certain collection: 'user-data'. This is the name of the collection in MongoDB. Next we assign the schema to a model: 'const model = mongoose.model('UserData', User). 'UserData' is the model's name in MongoDB. 'User' is the name of the schema in MongoDB. 'const model' is the variable carrying the model. Finally, 'module.exports = model'. "I probably should have done this in ESX but we may do that in the future."
+It should have properties like: name, email, password, quote. And we want to say it belongs to a certain collection: `user-data`. This is the name of the collection in MongoDB. Next we assign the schema to a model: `const model = mongoose.model('UserData', User)`. `UserData` is the model's name in MongoDB. `User` is the name of the schema in MongoDB. 'const model' is the variable carrying the model. Finally, `module.exports = model`. "I probably should have done this in ESX but we may do that in the future."
+
 ```
 const mongoose = require('mongoose')
 
@@ -289,23 +311,29 @@ const model = mongoose.model('UserData', User)
 
 module.exports = model
 ```
+
 We need to import mongoose in 'index.js'.
+
 ```
 const cors = require('cors')
 const mongoose = require('mongoose')
 ```
-He keeps saying "import". Does 'const <variable> = require(<packageName>)' import? or is it just a parallel phrasing for how to tell the program to not start unless the package is installed. Based on the way these constants are layed out, it is a literal for of importing.
+
+He keeps saying "import". Does `const <variable> = require(<packageName>)` import? or is it just a parallel phrasing for how to tell the program to not start unless the package is installed. Based on the way these constants are layed out, it is a literal for of importing.
+
 ```
 const express = require('express')
 const app = express()
 ...
 app.use(express.json())
 ```
-The express package is assigned to variable 'express'. This variable is in turn assigned to variable 'app'. Variable 'app' is told to initiate a method over an element called 'express' being told to initiate method 'json()' (according to my java experience). 
 
-We are importing mongoose because we want to connect to mongoose before anything happens to the server (like post?). The good thing about mongoose - even though 'mongoose.connect('')' is a promise - mongoose internally queues - <Carlehleb?> queues things todo if the connection is not ready yet. You can technically connect it in a syncronous way (like inside the app.post) and start using it anyway you like. You want to specify a string inside the mongoose.connect() method - connection string. "In my case, I'm just running a localhost mongodb." He checks to see if mongodb is running by opening a floating 2 option docker menu and says "It is not running". He starts his docker here. "For you - you will have to start mongodb on your system. Again, it is pretty straight forward. google > mongobd community download > install it > open it. It will automatically be started on port 27017. Once that is done, you should be able to write something like 27017 and the name of the database. The good thing about mongodb is you can specify the database name and collection name in the code (in the 'index.js' file?) and it will create it if not present. We are going to save this as 'full-mern-stack-video'. It will automatically create this database called 'full-mern-stack-video'. Then when we use this 'User' model from the 'user.model.js' it will automatically create the 'user-data' collection.
+The express package is assigned to variable `express`. This variable is in turn assigned to variable `app`. Variable `app` is told to initiate a method over an element called `express` being told to initiate method `json()` (according to my java experience). 
 
-We want to convert the 'app.get()' into an async function and throw it inside a try/catch:
+We are importing mongoose because we want to connect to mongoose before anything happens to the server (like post?). The good thing about mongoose - even though `mongoose.connect('')` is a promise - mongoose internally queues - <Carlehleb?> queues things todo if the connection is not ready yet. You can technically connect it in a syncronous way (like inside the `app.post`) and start using it anyway you like. You want to specify a string inside the `mongoose.connect()` method - connection string. "In my case, I'm just running a localhost mongodb." He checks to see if mongodb is running by opening a floating 2 option docker menu and says "It is not running". He starts his docker here. "For you - you will have to start mongodb on your system. Again, it is pretty straight forward. `google > mongobd community download > install it > open it`. It will automatically be started on port 27017. Once that is done, you should be able to write something like 27017 and the name of the database. The good thing about mongodb is you can specify the database name and collection name in the code (in the `index.js` file?) and it will create it if not present. We are going to save this as `full-mern-stack-video`. It will automatically create this database called `full-mern-stack-video`. Then when we use this 'User' model from the `user.model.js` it will automatically create the `user-data` collection.
+
+We want to convert the `app.get()` into an async function and throw it inside a try/catch:
+
 ```
 app.post('/api/register', async (req,res) => {
 	console.log(req.body)
@@ -315,16 +343,20 @@ app.post('/api/register', async (req,res) => {
 		
 	}
 ```
+
 Copilot suggests this insert and he explains it as "Yeah this is pretty much it. That is what we want to do."
+
 ```
 	try{
 		const user = await User.create(req.body)
 		res.send(user)
 	} catch(err){
 ```
+
 I'm confused on this part. The 'app' is waiting for the body to be created on the client and then it sends a response of that back to the client? Logically, it would be the 'app' creates the body and then sends it to the client. I jumped the gun on this line since he accepted both lines under that one comment. He didn't read the second line and replaces it a few seconds later.
 
 "It's always a good practice to not just always reuse user data, but instead do something like this."
+
 ```
 const user = await User.create({
 			name: req.body.name,
@@ -332,12 +364,16 @@ const user = await User.create({
 			password: req.body.password
 		})
 ```
-Later in the video when he tests the website, he realizes you need to import 'User' in 'app.js': (if he was using 'TypeScript', it would have been screaming at him about this mistake.)
+
+Later in the video when he tests the website, he realizes you need to import 'User' in `app.js`: (if he was using 'TypeScript', it would have been screaming at him about this mistake.)
+
 ```
 const mongoose = require('mongoose')
 const User = require('./model/user.model')
 ```
-I'm not sure on his point here either, but it must be of the effect: Write java private methods in a class to alter variable privately, so that not just any one or program can change it for the class without the class having control or being notified. Right. "Because now I know that - hey - I'm in control of what goes into the database." Let's just check: is that all the data from the user? Look at 'App.js'>return()>registerUser()>response.body and see if we covered all of the elements of reponse.body. Yes, we did.
+
+I'm not sure on his point here either, but it must be of the effect: Write java private methods in a class to alter variable privately, so that not just any one or program can change it for the class without the class having control or being notified. Right. "Because now I know that - hey - I'm in control of what goes into the database." Let's just check: is that all the data from the user? Look at `App.js`>return()>registerUser()>response.body and see if we covered all of the elements of response.body. Yes, we did.
+
 ```
 Replace 'res.send(user)' and insert into the catch:
 
@@ -346,19 +382,25 @@ Replace 'res.send(user)' and insert into the catch:
 		res.json({ status: 'error', error: 'Duplicate email' })
 	}
 ```
-You can perform more validation in this catch based on like your name should be so many characters and of certain characters or what have you. Suddenly, he deletes 'const user = ' from:
+
+You can perform more validation in this catch based on like your name should be so many characters and of certain characters or what have you. Suddenly, he deletes `const user = ` from:
+
 ```
 	try{
 		const user = await User.create({
 ```
+
 Now it reads:
+
 ```
 	try{
 		await User.create({
 ```
+
 "This is the bare minimum you should do to handle the errors as well."
 
-Once that is done, let's create a login route. He reroutes a duplicate 'app.post()' to '/api/login'.
+Once that is done, let's create a login route. He reroutes a duplicate `app.post()` to `/api/login`.
+
 ```
 app.post('/api/login', async (req,res) => {
 	try{
@@ -367,7 +409,9 @@ app.post('/api/login', async (req,res) => {
 			password: req.body.password,
 		})
 ```
+
 It is bad practice to store passwords in plain text. It will shock you how we fix this. We can say if we have a user, it will not fail so there is nothing to catch. Unless the mongodb connection <self fills?>. So, if user, return json is operating correctly and user exists. Else return error and false.
+
 ```
 app.post('/api/login', async (req,res) => {
 	const user = await User.findOne({
@@ -380,21 +424,27 @@ app.post('/api/login', async (req,res) => {
 		res.json({ status: 'error', user: false })
 })
 ```
+
 The barebones code is ready. We can restart it with:
+
 ```
 $ yarn dev
 ```
+
 You'll get some mongodb warnings, which are fine.
 
 We are very close to creating a basic full stack application. Let's create a simple login page.
+
 ```
 $ touch /client/src/Login.js
 ```
+
 (This is already made and located in /client/src/pages/Login.js for me, but I will make this specific directory to play along and delete it later.) 
 
-I do the editing and right away he puts it into the folder 'pages'. I'm sure it matches that file now anyway. It was a good exercise to follow along.
+I do the editing and right away he puts it into the folder `pages`. I'm sure it matches that file now anyway. It was a good exercise to follow along.
 
-!!!! The error I get from 'yarn dev'. It gives a "address already in use". HE JUST CHANGED THE NAME OF 'App.js' TO 'Register.js' AND PUT IT IN THE FOLDER 'full-mern-stack-video/client/src/pages'!!! THIS MAY BE MY PROBLEM. Let's delete App.js once I am sure it is referred correctly. (which, it shouldn't need to be referred since it is the main app duplicated?) Over the next few minutes, he does some file shuffling and plays with react-router-dom package. I will continue with the video and pay close attention for solutions to this error.
+!!!! The error I get from 'yarn dev'. It gives a "address already in use". HE JUST CHANGED THE NAME OF `App.js` TO `Register.js` AND PUT IT IN THE FOLDER `full-mern-stack-video/client/src/pages`!!! THIS MAY BE MY PROBLEM. Let's delete App.js once I am sure it is referred correctly. (which, it shouldn't need to be referred since it is the main app duplicated?) Over the next few minutes, he does some file shuffling and plays with react-router-dom package. I will continue with the video and pay close attention for solutions to this error.
+
 ```
 client/src/index.js:
 
@@ -418,13 +468,17 @@ client/src/setupTests.js
 
 client/README.md
 ```
-Now, in the 'client/src/index.js', the './App' is imported from the wrong place. Need to create an 'App.js', since there is no longer a file called that. While 'App.js' is left blank, he installs react-router-dom, and I will run this from the 'server' directory;
+
+Now, in the `client/src/index.js`, the `./App` is imported from the wrong place. Need to create an `App.js`, since there is no longer a file called that. While `App.js` is left blank, he installs react-router-dom, and I will run this from the `server` directory;
+
 ```
 $ yarn add react-router-dom
 ```
-The 'server/package.json' does not have react in it's dependencies. Let's check the 'client' folder. React is version 17.0.2. and there is a lot more dependencies here. I'll go back and remove react-router-dom from 'server'. I did that, and react-router-dom is still in 'client' folder. This allows us to perform react routing. That means <different?> different pages with the help of client side routing. Finally, when we deploy it inside NodeJS project data static files, we will still be doing client side routing, but that will also be supported by our server side. You will see it when that happens.
 
-I delete all the code in 'App.js' and follow along while he codes a new 'App.js'. 
+The `server/package.json` does not have react in it's dependencies. Let's check the `client` folder. React is version 17.0.2. and there is a lot more dependencies here. I'll go back and remove react-router-dom from `server`. I did that, and react-router-dom is still in `client` folder. This allows us to perform react routing. That means <different?> different pages with the help of client side routing. Finally, when we deploy it inside NodeJS project data static files, we will still be doing client side routing, but that will also be supported by our server side. You will see it when that happens.
+
+I delete all the code in `App.js` and follow along while he codes a new `App.js`.
+ 
 ```
 import React from 'react'
 import { BrowserRouter, Route } from 'react-router-dom'
@@ -442,25 +496,35 @@ const App = () => {
 
 export default App
 ```
-He goes to 'Login.js' and removes "import App...".
 
-Let's test it by opening the webpages port 3000/login and 3000/register. Hm. I restarted ubuntu server since I last checked the website, and now the website is broken. I remember something about a purple on white website with a quick start/restart server commands: PM2? Do I need to initialize the server on every boot? Every 'pm2 start' command or what ever returns: '[PM2][ERROR] File ecosystme.config.js not found'. Let's read back on initializing it in Part 2. I found 'pm2 start index.js' and I executed from the 'server' folder successfully.
+He goes to `Login.js` and removes `import App...`.
+
+Let's test it by opening the webpages port 3000/login and 3000/register. Hm. I restarted ubuntu server since I last checked the website, and now the website is broken. I remember something about a purple on white website with a quick start/restart server commands: PM2? Do I need to initialize the server on every boot? Every `pm2 start` command or what ever returns: 
+
+```
+[PM2][ERROR] File ecosystme.config.js not found
+```
+
+Let's read back on initializing it in Part 2. I found `pm2 start index.js` and I executed from the `server` folder successfully.
+
 ```
 $ pm2 start index.js
 ```
-Now to test the website again. No combination of port 1337|3000 or route home|login|register is working. "This site cannot be reached. Refused to connect." There must be future edits for the server side 'index.js'?
 
-He removes all 'App.css' calls, since he deleted that file also.
+Now to test the website again. No combination of port 1337|3000 or route home|login|register is working. "This site cannot be reached. Refused to connect." There must be future edits for the server side `index.js`?
 
-Day 3
+He removes all `App.css` calls, since he deleted that file also.
 
 Authentication
 
 From server folder run: 
+
 ```
 $ yarn add jsonwebtoken
 ```
-Success. This package allows us to sign jwt tokens, retrieve them, and work with them. We need to import it in 'server/index.js'. It will allow us to create a special token that only we can create and allow us to data mine the legitimacy of this user. So, in 'server/index.js' > app.post() >
+
+Success. This package allows us to sign jwt tokens, retrieve them, and work with them. We need to import it in `server/index.js`. It will allow us to create a special token that only we can create and allow us to data mine the legitimacy of this user. So, in `server/index.js` > app.post() >
+
 ```
 	if(user){
 		const token = jwt.sign(
@@ -473,7 +537,9 @@ Success. This package allows us to sign jwt tokens, retrieve them, and work with
 		return res.json({ status: 'ok', user: true })
 	} else {
 ```
-So, if the user exists, we want to send them a jwt when they register. jwt is a 64 base encoded json payload with security features. At this point, if someone were to tamper with the token, it would not pass the server side check. Someone might try to hide their identity or disguise themselves as another entity to login. Once this is done, open 'Login.js' and add just after the data varaiable and if the user exists, alert the user of login success or fail.
+
+So, if the user exists, we want to send them a jwt when they register. jwt is a 64 base encoded json payload with security features. At this point, if someone were to tamper with the token, it would not pass the server side check. Someone might try to hide their identity or disguise themselves as another entity to login. Once this is done, open `Login.js` and add just after the data varaiable and if the user exists, alert the user of login success or fail.
+
 ```
 		const data = await response.json()
 
@@ -488,19 +554,23 @@ So, if the user exists, we want to send them a jwt when they register. jwt is a 
 
 	return (
 ```
-What is the 'window.location.href' doing?
+
+What is the `window.location.href` doing?
 
 PAUSE 
-Let's try fixing my issues with the webpage displaying. It should at least connect and show  a blank page like before. Maybe part of the server is not running. Let's try running 'pm2 restart index.js' from 'server'. Seems fine. Let's try that 'yarn dev' I never got to work. It has a different error now. It says I have few typos in 'server/index.js'. I fixed those and nodemon automatically reapplied the code to the server when I saved the changes. Cool!
+Let's try fixing my issues with the webpage displaying. It should at least connect and show  a blank page like before. Maybe part of the server is not running. Let's try running `pm2 restart index.js` from `server`. Seems fine. Let's try that `yarn dev` I never got to work. It has a different error now. It says I have few typos in `server/index.js`. I fixed those and nodemon automatically reapplied the code to the server when I saved the changes. Cool!
 
 
 
-nodemon now has an error on MongoDB: "err = new ServerSelectionError();"... "error: MongoNetworkError: connect ECONNREFUSED 138.197.112.125:27017". So I changed the MongoDB address from "localhost" to my personal server address "138.197.112.125". The error persists. However, the webpage now displays "Cannot GET /login"! (This is a good thing. The web page is being referenced on the server. I'm not actually sure what I did to progress the webpage here.) Where did I type that in the code? I see "/login" referenced in the 'App.js' file. I also see "/api/login" referenced in 'server/index.js'. I see "const response = await fetch('http://localhost:1337/api/login', {" referenced by 'client/src/pages/Login.js'.  I see "history.replace('/login')" referenced in "client/src/pages/Dashboard.js". The progress on webpages being displayed is lost due to the "MongoServerError: Authentication failed" mentioned below and they no longer display any contents or blank page. The webpage currently displays:
+nodemon now has an error on MongoDB: `err = new ServerSelectionError();`... `error: MongoNetworkError: connect ECONNREFUSED 138.197.112.125:27017`. So I changed the MongoDB address from `localhost` to my personal server address `138.197.112.125`. The error persists. However, the webpage now displays `Cannot GET /login`! (This is a good thing. The web page is being referenced on the server. I'm not actually sure what I did to progress the webpage here.) Where did I type that in the code? I see `/login` referenced in the `App.js` file. I also see `/api/login` referenced in `server/index.js`. I see `const response = await fetch('http://localhost:1337/api/login', {` referenced by `client/src/pages/Login.js`.  I see `history.replace('/login')` referenced in `client/src/pages/Dashboard.js`. The progress on webpages being displayed is lost due to the `MongoServerError: Authentication failed` mentioned below and they no longer display any contents or blank page. The webpage currently displays:
 
+```
 502 Bad Gateway nginx/1.18.0 (Ubuntu)
+```
 
 when there is no port number given in the web address bar: http://138.197.112.125/. The webpage currently displays 
 
+```
 This site can’t be reached
 
 138.197.112.125 refused to connect.
@@ -512,41 +582,55 @@ Checking the proxy and the firewall
 ERR_CONNECTION_REFUSED
 
  when the port number is given and or any path after in the web address bar: http://138.197.112.125:1337/register.
+```
 
 
+Let's try to get the MongoDB connected: `error: MongoNetworkError: connect ECONNREFUSED`. Let's google `mongodb econnrefused`. Let's try checking that mongodb is running: `service mongod status` aka `pgrep mongo`. No results. So I need to start mongo? Let's go back and find where he started mongo. Ok, if I go back over Part 2, I found a short clip of him changing the mongoose.connect() address to that really long one. I should have it recorded on my first page. I copy pasted that address into the code: `mongoose.connect('mongodb+srv://doadmin:<passwordRedacted>@db-mongodb-nyc3-81708-d674af5d.mongo.ondigitalocean.com/admin')`. Ran `yarn dev`. New error! Progress.
 
-Let's try to get the MongoDB connected: "error: MongoNetworkError: connect ECONNREFUSED". Let's google 'mongodb econnrefused'. Let's try checking that mongodb is running: 'service mongod status' aka 'pgrep mongo'. No results. So I need to start mongo? Let's go back and find where he started mongo. Ok, if I go back over Part 2, I found a short clip of him changing the mongoose.connect() address to that really long one. I should have it recorded on my first page. I copy pasted that address into the code: "mongoose.connect('mongodb+srv://doadmin:<passwordRedacted>@db-mongodb-nyc3-81708-d674af5d.mongo.ondigitalocean.com/admin')". Ran 'yarn dev'. New error! Progress.
+"Password cannot be empty". I'm pretty sure I left the password off when I was troubleshooting before. So, I will login to digitalocean.com and get that put into the code, and update the other doc. It has successfully connect to mongodb with a new error. `yarn dev` is much snappier than before on issuing this error. This is probably due to not timing out from login requests. 
 
-"Password cannot be empty". I'm pretty sure I left the password off when I was troubleshooting before. So, I will login to digitalocean.com and get that put into the code, and update the other doc. It has successfully connect to mongodb with a new error. 'yarn dev' is much snappier than before on issuing this error. This is probably due to not timing out from login requests. 
+New error: "MongoServerError: Authentication failed." I'm sure my username and server password are correct. I'm at a loss for now. Will revisit the issue after working through more of the videos. I've watched through both videos, the problem seems to be with the username and password. A stack overflow page mentioned I might be using a database hosting platform password instead of database user password, but I haven't setup any users yet? Ah, on the DigitalOcean.com website, I do have one user setup by default. The password I am currently using is most likely the 'database', 'server' and/or 'cluster' password as I do use that to port in as root.** What if I enter no password for the user? An old error occurs: "Error: listen EADDRINUSE: address already in use :::1337". Does this mean there is no password for this user? I did write before when I created the database: "Click 'show password' button. > It seems I have not entered a password yet. That must have been covered in the first video of the series."
 
-New error: "MongoServerError: Authentication failed." I'm sure my username and server password are correct. I'm at a loss for now. Will revisit the issue after working through more of the videos. I've watched through both videos, the problem seems to be with the username and password. A stack overflow page mentioned i might be using a database hosting platform password instead of database user password, but I haven't setup any users yet? Ah, on the DigitalOcean.com website, I do have one user setup by default and it's name is "doadmin". The password I am currently using is most likely the 'database', 'server' and/or 'cluster' password as I do use that to port in as root.** What if I enter no password for the user 'doadmin'? An old error occurs: "Error: listen EADDRINUSE: address already in use :::1337". Does this mean there is no password for this user 'doadmin'? I did write before when I created the database: "Click 'show password' button. > It seems I have not entered a password yet. That must have been covered in the first video of the series."
+THE ANSWER IS, to return to the website of digitalocean and reset the password for the user through the site, copy it, and paste it into the `mongoose.connect()` login command. This leaves the `yarn nodemon index.js` alias here `yarn dev` returning:
 
-THE ANSWER IS, to return to the website of digitalocean and reset the password for the user 'doadmin' through the site, copy it, and paste it into the 'mongoose.connect()' login command. This leaves the "yarn nodemon index.js" alias here "yarn dev" returning:
-
+```
 [nodemon] restarting due to changes...
 [nodemon] starting `node index.js`
 [nodemon] restarting due to changes...
 [nodemon] starting `node index.js`
 Server started on port 1337
+```
+
 and it hangs open without the prompt returning. Now, we are left with an empty webpage. This is the next problem because in the video, his webpage displays "Cannot GET /login" only, but my webpage does not display anything.
 
 One page mentions not to put creds in the URI (maybe a future addition):
+
 ``
 mongoose.connect(mongodb+srv://clusterAnything.mongodb.net/test?retryWrites=true&w=majority, { user: process.env.MONGO_USER, pass: process.env.MONGO_PASSWORD, useNewUrlParser: true, useUnifiedTopology: true })
 ``
 
-Justin said to check the HTMX file. Let's try looking for that: mongodb htmx, htmx install. I found 'https://htmx.org/docs/' and looked at the install using npm section. It mentions the 'node_modules/htmx.org/' folder, so I look for and don't find 'htmx' in my 'client/node_modules/' and 'server/node_modules/', therefore we are not using it here.
+A friend said to check the HTMX file. Let's try googling for that: mongodb htmx, htmx install. I found `https://htmx.org/docs/` and looked at the install using npm section. It mentions the `node_modules/htmx.org/` folder, so I look for and don't find `htmx` in my `client/node_modules/` and `server/node_modules/`, therefore we are not using it here.
 
 UNPAUSE 
 
 The "MongoServerError: Authentication failed." error has been solved. The website is not displaying anything at all. I found a great tip to check the 'browser console'. The console has 3 errors:
-``
+
+```
 main.e6c13ad2.css:1     Failed to load resource: net::ERR_CONNECTION_REFUSED
 main.8ba555e8.js:1     Failed to load resource: net::ERR_CONNECTION_REFUSED
 favicon.ico:1     Failed to load resource: net::ERR_CONNECTION_REFUSED
+```
+
 "Failed ...REFUSED" is caused by not turning the server on.
 
-Turn the server on using command 'yarn dev' aka 'yarn nodemon index.js' from the rood/full-mern-stack-video/server/ folder. Receive error: "main.8ba555e8.js:1 Uncaught SyntaxError: Unexpected token '<' ". If I open the browser console, I will view the 'console tab' in Chrome. I click on 'Network' tab, I see a work flow of files that were called. The browser calls the web address "http://138.197.112.125:1337/login", which references 'main.8ba555e8.js' in /server/static/static/js/, which references 'main.e6c13ad2.css' . I think the error is referring to a line in the 'main...js' file. Unfortunately, all that code is on one line; hence the reference to 'main...js:1:1'. 
+Turn the server on using command `yarn dev` aka `yarn nodemon index.js` from the root/full-mern-stack-video/server/ folder. Receive error:
+
+```
+main.8ba555e8.js:1 Uncaught SyntaxError: Unexpected token '<'
+```
+
+If I open the browser console, I will view the 'console tab' in Chrome. I click on 'Network' tab, I see a work flow of files that were called. The browser calls the web address "http://138.197.112.125:1337/login", which references 'main.8ba555e8.js' in /server/static/static/js/, which references 'main.e6c13ad2.css' . I think the error is referring to a line in the 'main...js' file. Unfortunately, all that code is on one line; hence the reference to 'main...js:1:1'.
+
 ```
 "https://idiallo.com/javascript/uncaught-syntaxerror-unexpected-token#n" claims: 
 
@@ -556,6 +640,7 @@ Another way you can get this error is if you add a script tag and have the src r
 
 <script src="index.html"></script>
 All it means is that the interpreter is expecting JavaScript or JSON and you are feeding it HTML/XML. If you don't think you are returning HTML, check if you are not getting a 404.
+
 ```
 <!DOCTYPE html>
 <html>
