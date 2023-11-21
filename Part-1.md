@@ -631,9 +631,9 @@ main.8ba555e8.js:1 Uncaught SyntaxError: Unexpected token '<'
 
 If I open the browser console, I will view the 'console tab' in Chrome. I click on 'Network' tab, I see a work flow of files that were called. The browser calls the web address "http://138.197.112.125:1337/login", which references 'main.8ba555e8.js' in /server/static/static/js/, which references 'main.e6c13ad2.css' . I think the error is referring to a line in the 'main...js' file. Unfortunately, all that code is on one line; hence the reference to 'main...js:1:1'.
 
-```
 "https://idiallo.com/javascript/uncaught-syntaxerror-unexpected-token#n" claims: 
 
+```
 Here the interpreter was expecting json, but it received < or HTML. If you check the response on your network developer tab, you will see that the response is HTML.
 
 Another way you can get this error is if you add a script tag and have the src return HTML:
@@ -641,7 +641,6 @@ Another way you can get this error is if you add a script tag and have the src r
 <script src="index.html"></script>
 All it means is that the interpreter is expecting JavaScript or JSON and you are feeding it HTML/XML. If you don't think you are returning HTML, check if you are not getting a 404.
 
-```
 <!DOCTYPE html>
 <html>
 ...
