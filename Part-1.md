@@ -646,6 +646,7 @@ All it means is that the interpreter is expecting JavaScript or JSON and you are
 <html>
 ...
 ```
+
 How do I fix it?
 Check the src path to your JavaScript to make sure it is correct. If you are making an Ajax request also check the path. Either the path is incorrect, or the file doesn't exist.
 
